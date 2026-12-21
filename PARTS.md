@@ -15,7 +15,7 @@ Prices are listings seen 2026-12-21, before tax and most shipping. "Est." means 
 | Eight Ryobi 40V 12Ah packs | $2,872 | $359 each. Subtract any already owned |
 | Pack docks, fuses, ideal diodes, second charger | $300-600 est. | See [BATTERY.md](docs/BATTERY.md) |
 | Front hydraulic disc brakes | $500-820 | Donor brakes only the rear. NH requires every wheel |
-| Four 10 in wheels, DOT tires about 20 in tall | $340-430 | Frame revision C is drawn for this size, such as 205/65-10. Prices seen were for 18 in 205/50-10 sets, so recheck. Check the load rating |
+| Four 10 in wheels, DOT tires about 20 in tall | $340-430 | The frame is drawn for this size, such as 205/65-10. Prices seen were for 18 in 205/50-10 sets, so recheck. Check the load rating |
 | Headlight, tail, brake and signal kit | $150-400 | Look for DOT/SAE markings on each lamp |
 | Belts for two, mirrors | $80-220 | Belts must be labeled FMVSS 209 |
 | Laminated AS1 windshield and wiper | $200-400 est. | Flat glass cut by an auto-glass shop |
