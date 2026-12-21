@@ -41,7 +41,7 @@ The commute needs an estimated 1.5-2 kWh a day. Eight packs cover it, with littl
 4. Limit the controller to 140 A, so seven packs can carry the load if one drops out.
 5. Run lights, brake lights, horn, wiper and alert sounder from a **separate 12 V battery**, so they survive a drive-battery shutdown.
 6. Main fuse, contactor and a disconnect the driver can reach.
-7. Put packs in a closed, vented, latched box, sealed from the cabin and inside the frame rails.
+7. Put packs in a closed, latched box in the center tunnel. It runs between the occupants, so it must be a rigid, fire-resistant metal enclosure, sealed from the cabin and vented to the outside under the car.
 8. Charge only on Ryobi chargers. Do not open or modify packs.
 
 Common hobby adapters use [14 AWG wire and a 30 A fuse](https://www.amazon.com/TPDL-Adapter-Lithium-ion-Connector-Robotics/dp/B0CDGN64HG). Use heavier wire and check terminal temperature.

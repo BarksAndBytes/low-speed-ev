@@ -14,10 +14,11 @@ A scratch-built, two-seat electric commuter for 30 mph roads, aimed at New Hamps
 | Layout | 4 wheels, 2 seats side by side, belts at both |
 | Top speed | 24 mph (class limit is 25, minimum is above 20) |
 | Daily use | About 10 miles |
-| Wheelbase / track | 75 in / 42 in |
-| Frame | 124 in long, 50 in wide over the tires, 58 in tall, about 295 lb |
-| Weight | About 910 lb empty, 1,360 lb loaded; design for 1,500 lb |
-| Center of gravity | 18 in or lower, loaded |
+| Wheelbase / track | 80 in / 42 in |
+| Frame | 128 in long, 50 in wide over the tires, 48 in tall, about 290 lb |
+| Weight | About 905 lb empty, 1,355 lb loaded; design for 1,500 lb |
+| Center of gravity | 16 in or lower, loaded |
+| Ground clearance | 5 in |
 | Battery | 8 Ryobi 40V 12Ah packs, pending a bench test |
 | Winter use | Stretch goal: doors, heat, defrost |
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Concept frame, revision C. Inches. Needs numpy, opencv-python, matplotlib.
+"""Concept frame, revision D. Inches. Needs numpy, opencv-python, matplotlib.
 
 x = forward from the rear axle, y = left of centerline, z = up from the ground.
-Run from anywhere: writes frame-rev-c.stl, cut-list.csv and the images.
+Run from anywhere: writes frame-rev-d.stl, cut-list.csv and the images.
 NOT A FABRICATION DRAWING: no structural analysis has been done.
 """
 import csv
@@ -19,16 +19,17 @@ HERE = Path(__file__).resolve().parent
 IMG = HERE.parent / "images"
 
 # ---------- main dimensions ----------
-WHEELBASE, TRACK = 75.0, 42.0
+WHEELBASE, TRACK = 80.0, 42.0
 TIRE_D, TIRE_W = 20.0, 8.0
 SILL_Y = 23.5            # sill centerline, half width
-X_BACK, X_SEAT, X_MID, X_FIRE = 12.0, 32.0, 46.0, 62.0
-Z_FLOOR, Z_SEAT, Z_BELT = 7.0, 15.0, 40.0
+X_BACK, X_SEAT, X_MID, X_FIRE = 12.0, 30.0, 48.0, 67.0
+Z_FLOOR, Z_DECK = 6.0, 15.0
 Y_NOSE, Y_TAIL = 10.0, 13.0
 # corner points of the wedge, left side (x, y, z)
-NOSE, PROW = (94, 12, 17), (98, 0, 15.5)
-COWL, HEAD, ROOF = (62, 23, 29), (34, 17, 55.5), (6, 17, 57.5)
-HIP, TAIL_TOP, TAIL_LOW = (9, 24.5, 32), (-25, 17, 35), (-21, 13, 21)
+NOSE, PROW = (98.5, 12, 16), (102.5, 0, 14.8)
+COWL, HEAD, ROOF = (67, 23, 28), (39, 17, 45.5), (8, 17, 47)
+HIP, HOOP_TOP = (10, 24.5, 28.5), (8, 20.5, 47)
+TAIL_TOP, TAIL_LOW = (-24, 17, 32), (-20, 13, 20)
 
 # stock: shape, size, wall
 STOCK = {"SQ2": ("square", 2.0, 0.083), "SQ15": ("square", 1.5, 0.083),
@@ -60,55 +61,53 @@ def flip(p):
 
 def build():
     # floor
-    both("Main rail", "SQ2", (X_BACK, Y_NOSE, Z_FLOOR), (82, Y_NOSE, Z_FLOOR))
-    both("Nose kick", "SQ2", (82, Y_NOSE, Z_FLOOR), (94, 11, 12))
+    both("Main rail", "SQ2", (X_BACK, Y_NOSE, Z_FLOOR), (87, Y_NOSE, Z_FLOOR))
+    both("Nose kick", "SQ2", (87, Y_NOSE, Z_FLOOR), (98.5, 11, 11))
     both("Sill", "SQ2", (X_BACK, SILL_Y, Z_FLOOR), (X_FIRE, SILL_Y, Z_FLOOR))
     for n, x in (("rear", X_BACK), ("seat", X_SEAT), ("mid", X_MID), ("front", X_FIRE)):
         add(f"Floor cross {n}", "SQ2", (x, -SILL_Y, Z_FLOOR), (x, SILL_Y, Z_FLOOR))
-    # seat and battery box
-    for n, x in (("rear", X_BACK), ("front", X_SEAT)):
-        add(f"Seat cross {n}", "SQ2", (x, -SILL_Y, Z_SEAT), (x, SILL_Y, Z_SEAT))
-    both("Seat post outer", "SQ15", (X_SEAT, SILL_Y, Z_FLOOR), (X_SEAT, SILL_Y, Z_SEAT))
-    both("Seat post inner", "SQ15", (X_SEAT, Y_NOSE, Z_FLOOR), (X_SEAT, Y_NOSE, Z_SEAT))
-    both("Seat rail inner", "SQ15", (X_BACK, Y_NOSE, Z_SEAT), (X_SEAT, Y_NOSE, Z_SEAT))
-    both("Bulkhead post", "SQ2", (X_BACK, Y_TAIL, Z_FLOOR), (X_BACK, Y_TAIL, Z_SEAT))
-    both("Side bar rear", "RD15", (11.2, SILL_Y, 15), (X_SEAT, SILL_Y, 15))
-    both("Side bar front", "RD15", (X_SEAT, SILL_Y, 15), (X_FIRE, 23.2, 19))
+    # rear bulkhead and side bars; seats mount to the floor
+    add("Deck cross", "SQ2", (X_BACK, -SILL_Y, Z_DECK), (X_BACK, SILL_Y, Z_DECK))
+    both("Bulkhead post", "SQ2", (X_BACK, Y_TAIL, Z_FLOOR), (X_BACK, Y_TAIL, Z_DECK))
+    both("Side post", "SQ15", (X_SEAT, SILL_Y, Z_FLOOR), (X_SEAT, SILL_Y, Z_DECK))
+    both("Side bar rear", "RD15", (11.2, SILL_Y, Z_DECK), (X_SEAT, SILL_Y, Z_DECK))
+    both("Side bar front", "RD15", (X_SEAT, SILL_Y, Z_DECK), (X_FIRE, 23.2, 18))
+    both("Tunnel rail", "SQ15", (X_SEAT, 4.2, Z_FLOOR), (X_FIRE, 4.2, Z_FLOOR))
     # nose wedge
     both("Shoulder front", "RD15", COWL, NOSE)
     both("Prow", "RD15", NOSE, PROW)
-    both("Nose end post", "SQ15", (94, 11, 12), NOSE)
-    add("Nose cross lower", "SQ15", (94, -11, 12), (94, 11, 12))
-    both("Nose upper", "SQ15", (X_FIRE, Y_NOSE, 17), (82, Y_NOSE, 17))
-    both("Nose upper tip", "SQ15", (82, Y_NOSE, 17), NOSE)
-    for n, x in (("rear", 68.0), ("front", 82.0)):
-        both(f"Nose post {n}", "SQ15", (x, Y_NOSE, Z_FLOOR), (x, Y_NOSE, 17))
-        both(f"Nose outrigger {n}", "SQ15", (x, Y_NOSE, 17), between(COWL, NOSE, x))
-    both("Nose diagonal", "SQ15", (68, Y_NOSE, Z_FLOOR), (82, Y_NOSE, 17))
-    for n, z in (("lower", Z_FLOOR), ("upper", 17)):
-        add(f"Shock cross {n}", "SQ15", (75, -Y_NOSE, z), (75, Y_NOSE, z))
-    both("Firewall post", "SQ15", (X_FIRE, Y_NOSE, Z_FLOOR), (X_FIRE, Y_NOSE, 29))
+    both("Nose end post", "SQ15", (98.5, 11, 11), NOSE)
+    add("Nose cross lower", "SQ15", (98.5, -11, 11), (98.5, 11, 11))
+    both("Nose upper", "SQ15", (X_FIRE, Y_NOSE, 16), (87, Y_NOSE, 16))
+    both("Nose upper tip", "SQ15", (87, Y_NOSE, 16), NOSE)
+    for n, x in (("rear", 73.0), ("front", 87.0)):
+        both(f"Nose post {n}", "SQ15", (x, Y_NOSE, Z_FLOOR), (x, Y_NOSE, 16))
+        both(f"Nose outrigger {n}", "SQ15", (x, Y_NOSE, 16), between(COWL, NOSE, x))
+    both("Nose diagonal", "SQ15", (73, Y_NOSE, Z_FLOOR), (87, Y_NOSE, 16))
+    for n, z in (("lower", Z_FLOOR), ("upper", 16)):
+        add(f"Shock cross {n}", "SQ15", (WHEELBASE, -Y_NOSE, z), (WHEELBASE, Y_NOSE, z))
+    both("Firewall post", "SQ15", (X_FIRE, Y_NOSE, Z_FLOOR), (X_FIRE, Y_NOSE, 28))
     # cabin
     both("Dash post", "RD15", (X_FIRE, SILL_Y, Z_FLOOR), COWL)
     add("Dash bar", "RD15", flip(COWL), COWL)
     both("Windshield pillar", "RD15", COWL, HEAD)
     add("Windshield header", "RD15", flip(HEAD), HEAD)
     both("Roof rail", "RD15", HEAD, ROOF)
-    hoop = [(X_BACK, SILL_Y, Z_FLOOR), HIP, (6, 20.5, 57.5)]
+    hoop = [(X_BACK, SILL_Y, Z_FLOOR), HIP, HOOP_TOP]
     add("Main hoop", "RD15", *[flip(p) for p in hoop], *hoop[::-1], r=[10, 5, 5, 10])
-    b = between(HIP, (6, 20.5, 57.5), 8.06)
+    b = between(HIP, HOOP_TOP, 9.6)
     add("Shoulder belt bar", "RD15", flip(b), b)
-    add("Hoop diagonal", "RD15", (11, SILL_Y, Z_SEAT), flip(b))
+    add("Hoop diagonal", "RD15", (11, SILL_Y, Z_DECK), flip(b))
     add("Roof diagonal", "RD15", flip(ROOF), HEAD)
     # tail wedge
-    both("Tail rail", "SQ2", (X_BACK, Y_TAIL, Z_SEAT), TAIL_LOW)
+    both("Tail rail", "SQ2", (X_BACK, Y_TAIL, Z_DECK), TAIL_LOW)
     both("Fastback", "RD15", ROOF, TAIL_TOP)
     both("Shoulder rear", "RD15", HIP, TAIL_TOP)
     both("Tail post", "RD15", TAIL_TOP, TAIL_LOW)
     both("Tail brace", "RD15", TAIL_LOW, HIP)
     for n, p in (("upper", TAIL_TOP), ("lower", TAIL_LOW)):
         add(f"Tail cross {n}", "RD15", flip(p), p)
-    m = between((X_BACK, Y_TAIL, Z_SEAT), TAIL_LOW, -4)
+    m = between((X_BACK, Y_TAIL, Z_DECK), TAIL_LOW, -5)
     add("Tail cross mid", "SQ2", flip(m), m)
 
 
@@ -240,7 +239,7 @@ def grid(P, N=None):
 
 def seat(y):
     """Reclined bucket seat from a side profile."""
-    c = np.array(fillet([np.array(p, float) for p in ((37, 0, 19.5), (17.5, 0, 17.6), (9.6, 0, 43))], 5))
+    c = np.array(fillet([np.array(p, float) for p in ((46, 0, 12.2), (27.5, 0, 9.2), (15.2, 0, 31.5), (13.2, 0, 40.5))], [6, 9]))
     out = []
     for half, lift in ((8.6, 0), ):
         ys = np.linspace(-half, half, 15)
@@ -271,45 +270,45 @@ def body():
     lamp, stop, tint = (1.9, 1.9, 1.75), (1.5, .12, .10), (.16, .24, .30)
     solid, glass = [], []
     A = lambda c, *p: solid.append((*facet(*p), c))
-    A(paint, (34.5, 18.6, 57.2), (6, 19.6, 59.4), (6, -19.6, 59.4), (34.5, -18.6, 57.2))       # roof
-    A(paint, (63.5, 10, 33), (95, 5, 19.6), (95, -5, 19.6), (63.5, -10, 33))                   # hood center
-    A(dark, (62, 10, 33), (63.5, 10, 33), (63.5, -10, 33), (62, -10, 33))
-    glass.append((*facet((6, 19.6, 59.4), (-9, 19, 48.9), (-9, -19, 48.9), (6, -19.6, 59.4)), tint))
-    A(paint, (-9, 19, 48.9), (-26, 18.4, 37), (-26, -18.4, 37), (-9, -19, 48.9))
-    for k in range(3):                                                                          # rear slats
-        x, z = -11.5 - 4.4 * k, 47.4 - 3.08 * k
-        A(dark, (x, 14, z), (x - 2.4, 14, z - 1.68), (x - 2.4, -14, z - 1.68), (x, -14, z))
-    A(dark, (-26, 18.4, 37), (-22.2, 14.4, 19.6), (-22.2, -14.4, 19.6), (-26, -18.4, 37))      # tail
-    A(stop, (-26, 17, 34.6), (-25.6, 16.6, 32.8), (-25.6, -16.6, 32.8), (-26, -17, 34.6))
-    glass.append((*facet((62, 22.6, 31), (34.6, 18.2, 57.1), (34.6, -18.2, 57.1), (62, -22.6, 31)), tint))
+    A(paint, (39.5, 18.6, 47.1), (8, 19.6, 48.9), (8, -19.6, 48.9), (39.5, -18.6, 47.1))      # roof
+    A(paint, (68.5, 10, 31.6), (99.5, 5, 18.4), (99.5, -5, 18.4), (68.5, -10, 31.6))          # hood center
+    slope = (48.9 - 33.6) / 33                                                                 # rear deck
+    zr = lambda x: 48.9 - (8 - x) * slope
+    glass.append((*facet((8, 19.6, 48.9), (-7, 19, zr(-7)), (-7, -19, zr(-7)), (8, -19.6, 48.9)), tint))
+    A(paint, (-7, 19, zr(-7)), (-25, 18.4, 33.6), (-25, -18.4, 33.6), (-7, -19, zr(-7)))
+    for k in range(3):
+        x = -9.5 - 4.6 * k
+        A(dark, (x, 14, zr(x) + .2), (x - 2.5, 14, zr(x - 2.5) + .2), (x - 2.5, -14, zr(x - 2.5) + .2), (x, -14, zr(x) + .2))
+    A(dark, (-25, 18.4, 33.6), (-21, 14.4, 18.6), (-21, -14.4, 18.6), (-25, -18.4, 33.6))     # tail
+    A(stop, (-24.8, 17.4, 31.4), (-24.3, 17, 29.6), (-24.3, -17, 29.6), (-24.8, -17.4, 31.4))
+    glass.append((*facet((67, 22.6, 29.6), (39.6, 18.2, 47), (39.6, -18.2, 47), (67, -22.6, 29.6)), tint))
     for s in (1, -1):
         def F(c, *p, s=s):
             solid.append((*facet(*[(x, s * y, z) for x, y, z in p]), c))
 
         def V(*p, s=s):
             glass.append((*facet(*[(x, s * y, z) for x, y, z in p]), tint))
-        cowl, hip, tail = (62.5, 24.6, 30.4), (9, 26, 33.2), (-26, 18.4, 37)
-        nose, prow = (95.5, 13.2, 18.4), (99.6, 0, 16.8)
-        F(paint, cowl, (63.5, 10, 33), (95, 5, 19.6), nose)                                    # hood side
-        F(paint, nose, (95, 5, 19.6), (95, 0, 19.6), prow)
-        F(dark, nose, (95.5, 12.3, 11), (100, 0, 10), prow)                                    # chin
-        F(lamp, (96.35, 11.6, 17.2), (98.4, 5, 16.2), (98.45, 5, 14.6), (96.4, 11.6, 14.9))    # lamps
-        F(accent, (96.3, 12.2, 13.6), (98.5, 5, 13.2), (98.5, 5, 12.5), (96.3, 12.2, 12.9))    # turn signal
-        F(dark, cowl, nose, (95.5, 12.3, 11), (83, 12, 6), (63, 12, 6))                        # inner wheel well
-        F(dark, (62.6, 24.6, 30), (62.6, 24.8, 6), (62.6, 11, 6), (62.6, 11, 32))              # bulkheads
-        F(dark, (10.6, 25.6, 32), (10.6, 24.8, 6), (10.6, 12, 6), (10.6, 12, 20))
-        F(dark, (62.8, 26.4, 19), (62.8, 24.6, 30), (62.8, 20, 30), (62.8, 20, 6), (62.8, 24.8, 6))  # door returns
-        F(dark, (10.2, 27.2, 21), (10.2, 26, 33), (10.2, 21, 33), (10.2, 21, 6), (10.2, 24.8, 6))
-        # door: lower panel leans out to a crease, then back in to the shoulder
-        c0, c1 = (62, 26.4, 19), (10.5, 27.2, 21)
-        F(dark, (62, 24.8, 6), c0, c1, (12, 24.8, 6))
+        cowl, hip, tail = (67.5, 24.6, 29.2), (10, 26, 30), (-25, 18.4, 33.6)
+        nose, prow = (100, 13.2, 17.3), (104.2, 0, 15.8)
+        F(paint, cowl, (68.5, 10, 31.6), (99.5, 5, 18.4), nose)                                # hood side
+        F(paint, nose, (99.5, 5, 18.4), (99.5, 0, 18.4), prow)
+        F(dark, nose, (100, 12.3, 10), (104.6, 0, 9), prow)                                    # chin
+        F(lamp, (100.85, 11.6, 16.1), (102.95, 5, 15.1), (103, 5, 13.5), (100.9, 11.6, 13.9))  # lamps
+        F(accent, (100.8, 12.2, 12.5), (103.1, 5, 12.1), (103.1, 5, 11.4), (100.8, 12.2, 11.8))
+        F(dark, cowl, nose, (100, 12.3, 10), (88, 12, 5), (68, 12, 5))                         # inner wheel well
+        for xx, top, y0 in ((67.6, 29, 11), (9.6, 29, 12)):                                    # bulkheads
+            F(dark, (xx, 24.6, top), (xx, 24.8, 5), (xx, y0, 5), (xx, y0, top if xx > 50 else 19))
+        c0, c1 = (67, 26.4, 17.5), (10.5, 27.2, 19.5)                                          # door and returns
+        F(dark, (67.8, 26.4, 17.5), (67.8, 24.6, 29), (67.8, 20, 29), (67.8, 20, 5), (67.8, 24.8, 5))
+        F(dark, (10.2, 27.2, 19.5), (10.2, 26, 30), (10.2, 21, 30), (10.2, 21, 5), (10.2, 24.8, 5))
+        F(dark, (67, 24.8, 5), c0, c1, (12, 24.8, 5))
         F(paint, c0, cowl, hip, c1)
-        V(cowl, (35, 18.4, 56.4), (9.5, 25.6, 33.6))
-        V((34, 18.6, 57), (8, 19.6, 59), (9.5, 25.6, 33.6))
-        F(paint, (6, 19.6, 59.4), hip, tail)                                                   # rear pillar
-        F(paint, hip, tail, (-22.2, 14.4, 20.8), (12, 26, 20.8))                               # rear quarter
+        V(cowl, (39.6, 18.4, 46.6), (10.5, 25.7, 30.2))
+        V((39, 18.6, 47), (9, 19.6, 48.6), (10.5, 25.7, 30.2))
+        F(paint, (8, 19.6, 48.9), hip, tail)                                                   # rear pillar
+        F(paint, hip, tail, (-21, 14.4, 19.8), (12, 26, 20.4))                                 # rear quarter
         for x, back in ((0, -1), (WHEELBASE, 1)):                                              # fenders
-            prof = [(12.6, 9), (11.8, 17), (5.5, 22.8), (-6.5, 22.8), (-12.2, 17), (-13, 7.5)]
+            prof = [(12.6, 9), (11.8, 17), (5.5, 22.4), (-6.5, 22.4), (-12.2, 17), (-13, 7.5)]
             pr = [(x + back * a, z) for a, z in prof]
             for (xa, za), (xb, zb) in zip(pr, pr[1:]):
                 F(paint, (xa, 16, za + .6), (xb, 16, zb + .6), (xb, 24.6, zb), (xa, 24.6, za))
@@ -389,7 +388,7 @@ def render(meshes, eye, target, fname, ghosts=(), w=1800, h=1100, fov=23, ss=2):
         img = np.where((z2 < zb)[..., None], img * (1 - alpha) + layer * alpha, img)
     out = cv2.resize(np.clip(img, 0, 1), (w, h), interpolation=cv2.INTER_AREA)
     out = (out[..., ::-1] * 255).astype(np.uint8).copy()
-    title = "Low-speed EV, body idea on frame rev C" if ghosts else "Low-speed EV frame, concept rev C"
+    title = "Low-speed EV, body idea on frame rev D" if ghosts else "Low-speed EV frame, concept rev D"
     font = cv2.FONT_HERSHEY_SIMPLEX
     cv2.putText(out, title, (50, 70), font, 1.25, (40, 40, 40), 2, cv2.LINE_AA)
     cv2.putText(out, "Not structurally analyzed. Do not fabricate from this image.", (50, 112), font, .75, (60, 60, 60), 1, cv2.LINE_AA)
@@ -421,21 +420,21 @@ def three_view(paths):
                 fontsize=11, bbox=dict(fc="white", ec="none", pad=1.5))
     allp = np.concatenate([p for _, p in paths])
     lo, hi = allp.min(0) - .75, allp.max(0) + .75
-    dim(side, (0, -5), (75, -5), "75 wheelbase", (0, 0))
+    dim(side, (0, -5), (80, -5), "80 wheelbase", (0, 0))
     dim(side, (lo[0], -12), (hi[0], -12), f"{hi[0] - lo[0]:.0f} frame length", (0, 0))
-    dim(side, (106, 0), (106, hi[2]), f"{hi[2]:.0f}", (0, 0))
+    dim(side, (108, 0), (108, hi[2]), f"{hi[2]:.0f}", (0, 0))
     dim(front, (-21, -5), (21, -5), "42 track", (0, 0))
     dim(front, (-25, -12), (25, -12), "50 over tires", (0, 0))
-    dim(front, (32, 0), (32, 6), "6", (4, 0))
-    dim(top, (X_BACK, -32), (X_FIRE, -32), "50 cabin floor", (0, 0))
+    dim(front, (32, 0), (32, 5), "5", (4, 0))
+    dim(top, (X_BACK, -32), (X_FIRE, -32), "55 cabin floor", (0, 0))
     for ax, t in ((side, "Side (front at right)"), (front, "Front"), (top, "Top (front at right)")):
         ax.set_aspect("equal")
-        ax.set_xlim(*((-36, 42) if ax is front else (-36, 111)))
+        ax.set_xlim(*((-36, 42) if ax is front else (-36, 114)))
         ax.set_ylim(*((-38, 38) if ax is top else (-16, 72)))
         ax.set_title(t, fontsize=13)
         ax.axis("off")
     axs[1, 1].axis("off")
-    axs[1, 1].text(0, .85, "Low-speed EV frame, concept rev C\n\nInches. Long dimensions to tube centerlines\nunless noted.\n"
+    axs[1, 1].text(0, .85, "Low-speed EV frame, concept rev D\n\nInches. Long dimensions to tube centerlines\nunless noted.\n"
                    "Gray = tires (20 x 8).\n\nNo structural analysis has been done.\nNot a fabrication drawing.", fontsize=12.5, va="top")
     fig.tight_layout()
     fig.savefig(IMG / "frame-dimensions.png", dpi=110, facecolor="white")
@@ -469,8 +468,8 @@ def main():
     nf /= np.linalg.norm(nf, axis=1, keepdims=True) + 1e-12
     rec = np.zeros(len(frame), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
     rec["n"], rec["v"] = nf, frame
-    with open(HERE / "frame-rev-c.stl", "wb") as fh:
-        fh.write(b"low-speed-ev frame rev C, inches".ljust(80) + np.uint32(len(frame)).tobytes() + rec.tobytes())
+    with open(HERE / "frame-rev-d.stl", "wb") as fh:
+        fh.write(b"low-speed-ev frame rev D, inches".ljust(80) + np.uint32(len(frame)).tobytes() + rec.tobytes())
     # reference shapes, not in the STL
     ref = []
     R, HW = TIRE_D / 2, TIRE_W / 2
@@ -479,15 +478,15 @@ def main():
             c = (x, s * TRACK / 2, R)
             ref.append((*lathe(c, [(5.1, -HW), (R - .9, -HW), (R, -HW + 1), (R, HW - 1), (R - .9, HW), (5.1, HW)]), (.15, .15, .16)))
             ref.append((*lathe(c, [(0, -2.4), (5.1, -3.2), (5.1, 3.2), (0, 2.4)]), (.40, .42, .45)))
-    ref.append((*box((14.5, -20, 8.2), (30.5, 20, 13.8)), (.55, .72, .22)))
-    for y in (-11.3, 11.3):
+    ref.append((*box((29, -3.2, 7.2), (62, 3.2, 18.2)), (.55, .72, .22)))
+    for y in (-13, 13):
         ref.append((*seat(y), (.20, .20, .23)))
-    render(meshes + ref, (225, 170, 72), (36, 0, 24), "frame-render.png")
-    render(meshes + ref, (-155, 180, 80), (33, 0, 24), "frame-render-rear.png")
+    render(meshes + ref, (232, 172, 62), (39, 0, 19), "frame-render.png")
+    render(meshes + ref, (-152, 185, 68), (36, 0, 19), "frame-render-rear.png")
     solid, glass = body()
     glass = [(m, .72) for m in glass]
-    render(meshes + ref + solid, (225, 170, 72), (36, 0, 24), "body-concept.png", ghosts=glass)
-    render(meshes + ref + solid, (-155, 180, 80), (33, 0, 24), "body-concept-rear.png", ghosts=glass)
+    render(meshes + ref + solid, (232, 172, 62), (39, 0, 19), "body-concept.png", ghosts=glass)
+    render(meshes + ref + solid, (-152, 185, 68), (36, 0, 19), "body-concept-rear.png", ghosts=glass)
     three_view(paths)
     for k, (L, lb) in tot.items():
         print(f"{NAMES[k]:30s} {L/12:6.1f} ft {lb:6.1f} lb")
