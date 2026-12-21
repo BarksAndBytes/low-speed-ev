@@ -1,55 +1,53 @@
 member,stock_in,centerline_length_in,bends,weight_lb
-Sill L,2 x 2 x 0.083 square,50.00,0,9.0
-Sill R,2 x 2 x 0.083 square,50.00,0,9.0
-Main rail L,2 x 2 x 0.083 square,78.00,0,14.1
-Main rail R,2 x 2 x 0.083 square,78.00,0,14.1
-Floor cross rear,2 x 2 x 0.083 square,48.00,0,8.7
-Floor cross seat,2 x 2 x 0.083 square,48.00,0,8.7
-Floor cross mid,2 x 2 x 0.083 square,48.00,0,8.7
-Floor cross front,2 x 2 x 0.083 square,48.00,0,8.7
-Seat cross rear,2 x 2 x 0.083 square,48.00,0,8.7
-Seat cross front,2 x 2 x 0.083 square,48.00,0,8.7
-Seat rail outer L,1.5 x 1.5 x 0.083 square,18.00,0,2.4
-Seat rail outer R,1.5 x 1.5 x 0.083 square,18.00,0,2.4
-Seat rail inner L,1.5 x 1.5 x 0.083 square,18.00,0,2.4
-Seat rail inner R,1.5 x 1.5 x 0.083 square,18.00,0,2.4
-Seat post outer L,1.5 x 1.5 x 0.083 square,10.00,0,1.3
-Seat post outer R,1.5 x 1.5 x 0.083 square,10.00,0,1.3
-Seat post inner L,1.5 x 1.5 x 0.083 square,10.00,0,1.3
-Seat post inner R,1.5 x 1.5 x 0.083 square,10.00,0,1.3
-Bulkhead post L,2 x 2 x 0.083 square,10.00,0,1.8
-Bulkhead post R,2 x 2 x 0.083 square,10.00,0,1.8
-Tail rail L,2 x 2 x 0.083 square,28.00,0,5.1
-Tail rail R,2 x 2 x 0.083 square,28.00,0,5.1
-Seat side brace L,1.5 x 1.5 x 0.083 square,20.59,0,2.7
-Seat side brace R,1.5 x 1.5 x 0.083 square,20.59,0,2.7
-Tail cross end,2 x 2 x 0.083 square,26.00,0,4.7
+Side arc L,1.5 OD x 0.095 round (DOM),154.78,4,18.4
+Side arc R,1.5 OD x 0.095 round (DOM),154.78,4,18.4
+Main rail L,2 x 2 x 0.083 square,84.83,1,15.3
+Main rail R,2 x 2 x 0.083 square,84.83,1,15.3
+Sill L,2 x 2 x 0.083 square,50.46,1,9.1
+Sill R,2 x 2 x 0.083 square,50.46,1,9.1
+Floor cross rear,2 x 2 x 0.083 square,47.00,0,8.5
+Floor cross seat,2 x 2 x 0.083 square,47.00,0,8.5
+Floor cross mid,2 x 2 x 0.083 square,47.00,0,8.5
+Floor cross front,2 x 2 x 0.083 square,40.00,0,7.2
+Seat cross rear,2 x 2 x 0.083 square,47.00,0,8.5
+Seat cross front,2 x 2 x 0.083 square,47.00,0,8.5
+Seat post outer L,1.5 x 1.5 x 0.083 square,8.00,0,1.1
+Seat post outer R,1.5 x 1.5 x 0.083 square,8.00,0,1.1
+Seat post inner L,1.5 x 1.5 x 0.083 square,8.00,0,1.1
+Seat post inner R,1.5 x 1.5 x 0.083 square,8.00,0,1.1
+Seat rail inner L,1.5 x 1.5 x 0.083 square,20.00,0,2.7
+Seat rail inner R,1.5 x 1.5 x 0.083 square,20.00,0,2.7
+Bulkhead post L,2 x 2 x 0.083 square,8.00,0,1.4
+Bulkhead post R,2 x 2 x 0.083 square,8.00,0,1.4
+Side bar L,1.5 OD x 0.095 round (DOM),53.08,1,6.3
+Side bar R,1.5 OD x 0.095 round (DOM),53.08,1,6.3
+Tail rail L,2 x 2 x 0.083 square,39.90,1,7.2
+Tail rail R,2 x 2 x 0.083 square,39.90,1,7.2
 Tail cross mid,2 x 2 x 0.083 square,26.00,0,4.7
-Nose upper L,2 x 2 x 0.083 square,28.00,0,5.1
-Nose upper R,2 x 2 x 0.083 square,28.00,0,5.1
+Tail end,1.5 OD x 0.095 round (DOM),24.00,0,2.9
+Nose upper L,1.5 x 1.5 x 0.083 square,29.08,1,3.9
+Nose upper R,1.5 x 1.5 x 0.083 square,29.08,1,3.9
 Nose post rear L,1.5 x 1.5 x 0.083 square,10.00,0,1.3
 Nose post rear R,1.5 x 1.5 x 0.083 square,10.00,0,1.3
+Nose outrigger rear L,1.5 x 1.5 x 0.083 square,12.28,0,1.6
+Nose outrigger rear R,1.5 x 1.5 x 0.083 square,12.28,0,1.6
 Nose post front L,1.5 x 1.5 x 0.083 square,10.00,0,1.3
 Nose post front R,1.5 x 1.5 x 0.083 square,10.00,0,1.3
-Nose post end L,1.5 x 1.5 x 0.083 square,10.00,0,1.3
-Nose post end R,1.5 x 1.5 x 0.083 square,10.00,0,1.3
+Nose outrigger front L,1.5 x 1.5 x 0.083 square,4.58,0,0.6
+Nose outrigger front R,1.5 x 1.5 x 0.083 square,4.58,0,0.6
 Nose diagonal L,1.5 x 1.5 x 0.083 square,17.20,0,2.3
 Nose diagonal R,1.5 x 1.5 x 0.083 square,17.20,0,2.3
-Nose cross lower,2 x 2 x 0.083 square,20.00,0,3.6
 Shock cross lower,1.5 x 1.5 x 0.083 square,20.00,0,2.7
-Nose cross upper,2 x 2 x 0.083 square,20.00,0,3.6
 Shock cross upper,1.5 x 1.5 x 0.083 square,20.00,0,2.7
-Firewall post L,1.5 x 1.5 x 0.083 square,20.00,0,2.7
-Firewall post R,1.5 x 1.5 x 0.083 square,20.00,0,2.7
-Nose to dash brace L,1.5 x 1.5 x 0.083 square,22.36,0,3.0
-Nose to dash brace R,1.5 x 1.5 x 0.083 square,22.36,0,3.0
-Main hoop,1.5 OD x 0.095 round (DOM),146.80,4,17.5
-Pillar and roof rail L,1.5 OD x 0.095 round (DOM),91.73,2,10.9
-Pillar and roof rail R,1.5 OD x 0.095 round (DOM),91.73,2,10.9
-Windshield header,1.5 OD x 0.095 round (DOM),32.00,0,3.8
-Dash bar,1.5 OD x 0.095 round (DOM),48.00,0,5.7
-Shoulder belt bar,1.5 OD x 0.095 round (DOM),48.00,0,5.7
-Hoop diagonal,1.5 OD x 0.095 round (DOM),54.12,0,6.4
-Roof diagonal,1.5 OD x 0.095 round (DOM),44.55,0,5.3
-Hoop rear brace L,1.5 OD x 0.095 round (DOM),44.65,0,5.3
-Hoop rear brace R,1.5 OD x 0.095 round (DOM),44.65,0,5.3
+Nose bow,1.5 OD x 0.095 round (DOM),22.97,2,2.7
+Firewall post L,1.5 x 1.5 x 0.083 square,10.00,0,1.3
+Firewall post R,1.5 x 1.5 x 0.083 square,10.00,0,1.3
+Dash post L,1.5 OD x 0.095 round (DOM),21.82,0,2.6
+Dash post R,1.5 OD x 0.095 round (DOM),21.82,0,2.6
+Dash bar,1.5 OD x 0.095 round (DOM),39.19,0,4.7
+Windshield header,1.5 OD x 0.095 round (DOM),35.42,0,4.2
+Main hoop,1.5 OD x 0.095 round (DOM),138.51,4,16.5
+Shoulder belt bar,1.5 OD x 0.095 round (DOM),45.20,0,5.4
+Hoop diagonal,1.5 OD x 0.095 round (DOM),52.56,0,6.3
+Roof diagonal,1.5 OD x 0.095 round (DOM),45.17,0,5.4
+Tail cross upper,1.5 OD x 0.095 round (DOM),26.36,0,3.1

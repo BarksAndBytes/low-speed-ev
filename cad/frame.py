@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Concept frame, revision A. Inches. Needs numpy, opencv-python, matplotlib.
+"""Concept frame, revision B. Inches. Needs numpy, opencv-python, matplotlib.
 
 x = forward from the rear axle, y = left of centerline, z = up from the ground.
-Run from anywhere: writes frame-rev-a.stl, cut-list.csv and the images.
+Run from anywhere: writes frame-rev-b.stl, cut-list.csv and the images.
 NOT A FABRICATION DRAWING: no structural analysis has been done.
 """
 import csv
@@ -21,86 +21,100 @@ IMG = HERE.parent / "images"
 # ---------- main dimensions ----------
 WHEELBASE, TRACK = 75.0, 42.0
 TIRE_D, TIRE_W = 18.0, 8.0
-SILL_Y = 24.0            # sill centerline, half width
-X_REAR, X_BACK, X_SEAT, X_MID, X_FIRE, X_NOSE = -16.0, 12.0, 30.0, 46.0, 62.0, 90.0
-Z_FLOOR, Z_SEAT, Z_DASH, Z_BELT, Z_HOOP, Z_ROOF = 7.0, 17.0, 27.0, 42.0, 50.0, 61.0
-Y_NOSE, Y_TAIL, Y_ROOF = 10.0, 13.0, 19.0
-Y_RAIL, X_HEAD = 16.0, 43.0   # roof rail and header sit on straight tube, clear of the bends
-BEND_R = 4.5
+SILL_Y = 23.5            # sill centerline, half width
+X_BACK, X_SEAT, X_MID, X_FIRE = 12.0, 32.0, 46.0, 62.0
+Z_FLOOR, Z_SEAT, Z_BELT = 7.0, 15.0, 40.0
+Y_NOSE, Y_TAIL = 10.0, 13.0
+# side arc apex points, nose to tail, and the bend radius at each inner one
+ARC = [(94, 9.5, 14.5), (64, 20, 27.5), (32, 17.5, 57), (4, 16.5, 59), (-25, 13, 36), (-28, 12, 23)]
+ARC_R = [24, 18, 26, 5]
 
 # stock: shape, size, wall
 STOCK = {"SQ2": ("square", 2.0, 0.083), "SQ15": ("square", 1.5, 0.083),
          "RD15": ("round", 1.5, 0.095)}
 NAMES = {"SQ2": "2 x 2 x 0.083 square", "SQ15": "1.5 x 1.5 x 0.083 square",
          "RD15": "1.5 OD x 0.095 round (DOM)"}
-COLOR = {"SQ2": (0.16, 0.36, 0.62), "SQ15": (0.38, 0.62, 0.80), "RD15": (0.90, 0.45, 0.13)}
+COLOR = {"SQ2": (0.20, 0.23, 0.28), "SQ15": (0.50, 0.55, 0.61), "RD15": (0.90, 0.40, 0.10)}
 MEMBERS = []
 
 
-def add(name, stock, *pts):
-    MEMBERS.append((name, stock, [np.array(p, float) for p in pts]))
+def add(name, stock, *pts, r=6.0):
+    MEMBERS.append((name, stock, [np.array(p, float) for p in pts], r))
 
 
-def both(name, stock, *pts):
+def both(name, stock, *pts, r=6.0):
     for s, tag in ((1, "L"), (-1, "R")):
-        add(f"{name} {tag}", stock, *[(x, s * y, z) for x, y, z in pts])
+        add(f"{name} {tag}", stock, *[(x, s * y, z) for x, y, z in pts], r=r)
+
+
+def on_arc(x):
+    """(x, y, z) on the left side arc centerline at station x."""
+    p = np.array(fillet([np.array(q, float) for q in ARC], ARC_R))[::-1]
+    return x, float(np.interp(x, p[:, 0], p[:, 1])), float(np.interp(x, p[:, 0], p[:, 2]))
+
+
+def flip(p):
+    return p[0], -p[1], p[2]
 
 
 def build():
+    # signature line: one bent tube per side, nose to tail
+    both("Side arc", "RD15", *ARC, r=ARC_R)
     # floor
-    both("Sill", "SQ2", (X_BACK, SILL_Y, Z_FLOOR), (X_FIRE, SILL_Y, Z_FLOOR))
-    both("Main rail", "SQ2", (X_BACK, Y_NOSE, Z_FLOOR), (X_NOSE, Y_NOSE, Z_FLOOR))
-    for n, x in (("rear", X_BACK), ("seat", X_SEAT), ("mid", X_MID), ("front", X_FIRE)):
-        add(f"Floor cross {n}", "SQ2", (x, -SILL_Y, Z_FLOOR), (x, SILL_Y, Z_FLOOR))
+    both("Main rail", "SQ2", (X_BACK, Y_NOSE, Z_FLOOR), (82, Y_NOSE, Z_FLOOR), (95.5, 9, 13.3), r=14)
+    both("Sill", "SQ2", (X_BACK, SILL_Y, Z_FLOOR), (50, SILL_Y, Z_FLOOR), (X_FIRE, 20, Z_FLOOR), r=20)
+    for n, x, y in (("rear", X_BACK, SILL_Y), ("seat", X_SEAT, SILL_Y), ("mid", X_MID, SILL_Y), ("front", X_FIRE, 20)):
+        add(f"Floor cross {n}", "SQ2", (x, -y, Z_FLOOR), (x, y, Z_FLOOR))
     # seat and battery box
     for n, x in (("rear", X_BACK), ("front", X_SEAT)):
         add(f"Seat cross {n}", "SQ2", (x, -SILL_Y, Z_SEAT), (x, SILL_Y, Z_SEAT))
-    both("Seat rail outer", "SQ15", (X_BACK, SILL_Y, Z_SEAT), (X_SEAT, SILL_Y, Z_SEAT))
-    both("Seat rail inner", "SQ15", (X_BACK, Y_NOSE, Z_SEAT), (X_SEAT, Y_NOSE, Z_SEAT))
     both("Seat post outer", "SQ15", (X_SEAT, SILL_Y, Z_FLOOR), (X_SEAT, SILL_Y, Z_SEAT))
     both("Seat post inner", "SQ15", (X_SEAT, Y_NOSE, Z_FLOOR), (X_SEAT, Y_NOSE, Z_SEAT))
+    both("Seat rail inner", "SQ15", (X_BACK, Y_NOSE, Z_SEAT), (X_SEAT, Y_NOSE, Z_SEAT))
     both("Bulkhead post", "SQ2", (X_BACK, Y_TAIL, Z_FLOOR), (X_BACK, Y_TAIL, Z_SEAT))
+    # side bar: sweeps down from the dash to the hip
+    both("Side bar", "RD15", (62.8, 20, 21), (44, SILL_Y, 13), (X_BACK - .7, SILL_Y, 15), r=40)
     # tail
-    both("Tail rail", "SQ2", (X_BACK, Y_TAIL, Z_SEAT), (X_REAR, Y_TAIL, Z_SEAT))
-    both("Seat side brace", "SQ15", (X_SEAT, SILL_Y, Z_FLOOR), (X_BACK, SILL_Y, Z_SEAT))
-    for n, x in (("end", X_REAR), ("mid", 0.0)):
-        add(f"Tail cross {n}", "SQ2", (x, -Y_TAIL, Z_SEAT), (x, Y_TAIL, Z_SEAT))
+    both("Tail rail", "SQ2", (X_BACK, Y_TAIL, Z_SEAT), (-6, Y_TAIL, 17.5), (-27, 12, 23), r=24)
+    add("Tail cross mid", "SQ2", (-6, -Y_TAIL, 17.6), (-6, Y_TAIL, 17.6))
+    add("Tail end", "RD15", (-28, -12, 23), (-28, 12, 23))
     # nose
-    both("Nose upper", "SQ2", (X_FIRE, Y_NOSE, Z_SEAT), (X_NOSE, Y_NOSE, Z_SEAT))
-    for n, x in (("rear", 68.0), ("front", 82.0), ("end", X_NOSE)):
-        both(f"Nose post {n}", "SQ15", (x, Y_NOSE, Z_FLOOR), (x, Y_NOSE, Z_SEAT))
-    both("Nose diagonal", "SQ15", (68, Y_NOSE, Z_FLOOR), (82, Y_NOSE, Z_SEAT))
-    for n, z in (("lower", Z_FLOOR), ("upper", Z_SEAT)):
-        add(f"Nose cross {n}", "SQ2", (X_NOSE, -Y_NOSE, z), (X_NOSE, Y_NOSE, z))
+    both("Nose upper", "SQ15", (X_FIRE, Y_NOSE, 17), (80, Y_NOSE, 17), on_arc(91), r=20)
+    for n, x in (("rear", 68.0), ("front", 82.0)):
+        both(f"Nose post {n}", "SQ15", (x, Y_NOSE, Z_FLOOR), (x, Y_NOSE, 17))
+        both(f"Nose outrigger {n}", "SQ15", (x, Y_NOSE, 17), on_arc(x))
+    both("Nose diagonal", "SQ15", (68, Y_NOSE, Z_FLOOR), (82, Y_NOSE, 17))
+    for n, z in (("lower", Z_FLOOR), ("upper", 17)):
         add(f"Shock cross {n}", "SQ15", (75, -Y_NOSE, z), (75, Y_NOSE, z))
-    both("Firewall post", "SQ15", (X_FIRE, Y_NOSE, Z_FLOOR), (X_FIRE, Y_NOSE, Z_DASH))
-    both("Nose to dash brace", "SQ15", (82, Y_NOSE, Z_SEAT), (X_FIRE, Y_NOSE, Z_DASH))
-    # rollover structure
-    add("Main hoop", "RD15", (X_BACK, -SILL_Y, Z_FLOOR), (X_BACK, -SILL_Y, Z_HOOP),
-        (X_BACK, -Y_ROOF, Z_ROOF), (X_BACK, Y_ROOF, Z_ROOF),
-        (X_BACK, SILL_Y, Z_HOOP), (X_BACK, SILL_Y, Z_FLOOR))
-    both("Pillar and roof rail", "RD15", (X_FIRE, SILL_Y, Z_FLOOR), (X_FIRE, SILL_Y, Z_DASH),
-         (X_MID, Y_RAIL, Z_ROOF), (X_BACK, Y_RAIL, Z_ROOF))
-    add("Windshield header", "RD15", (X_HEAD, -Y_RAIL, Z_ROOF), (X_HEAD, Y_RAIL, Z_ROOF))
-    add("Dash bar", "RD15", (X_FIRE, -SILL_Y, Z_DASH), (X_FIRE, SILL_Y, Z_DASH))
-    add("Shoulder belt bar", "RD15", (X_BACK, -SILL_Y, Z_BELT), (X_BACK, SILL_Y, Z_BELT))
-    add("Hoop diagonal", "RD15", (X_BACK, SILL_Y, Z_SEAT), (X_BACK, -SILL_Y, Z_BELT))
-    add("Roof diagonal", "RD15", (X_BACK, -Y_RAIL, Z_ROOF), (X_HEAD, Y_RAIL, Z_ROOF))
-    both("Hoop rear brace", "RD15", (X_BACK, SILL_Y, Z_HOOP), (X_REAR, Y_TAIL, Z_SEAT))
+    add("Nose bow", "RD15", (94, -9.5, 14.5), (97.5, -8.3, 13), (97.5, 8.3, 13), (94, 9.5, 14.5), r=4)
+    both("Firewall post", "SQ15", (X_FIRE, Y_NOSE, Z_FLOOR), (X_FIRE, Y_NOSE, 17), r=6)
+    # cabin
+    dash, head, top, rear = on_arc(63), on_arc(34.5), on_arc(5), on_arc(-23.5)
+    both("Dash post", "RD15", (X_FIRE, 20, Z_FLOOR), dash)
+    add("Dash bar", "RD15", flip(dash), dash)
+    add("Windshield header", "RD15", flip(head), head)
+    hoop = [(X_BACK, SILL_Y, Z_FLOOR), (8.4, SILL_Y, 34), (5, 21, top[2])]
+    add("Main hoop", "RD15", *[flip(p) for p in hoop], *hoop[::-1], r=[30, 8, 8, 30])
+    b = 7.5
+    add("Shoulder belt bar", "RD15", (b, -22.6, Z_BELT), (b, 22.6, Z_BELT))
+    add("Hoop diagonal", "RD15", (11, SILL_Y, Z_SEAT), (b, -22.6, Z_BELT))
+    add("Roof diagonal", "RD15", flip(top), head)
+    add("Tail cross upper", "RD15", flip(rear), rear)
 
 
 # ---------- geometry ----------
 def fillet(pts, r):
     """Replace corners with arcs so bent tubes are drawn as bends."""
     out = [pts[0]]
-    for a, b, c in zip(pts, pts[1:], pts[2:]):
+    radii = r if isinstance(r, (list, tuple)) else [r] * (len(pts) - 2)
+    for a, b, c, r in zip(pts, pts[1:], pts[2:], radii):
         u, v = (a - b) / np.linalg.norm(a - b), (c - b) / np.linalg.norm(c - b)
         half = math.acos(np.clip(u @ v, -1, 1)) / 2
         t = r / math.tan(half)
         ctr = b + (u + v) / np.linalg.norm(u + v) * r / math.sin(half)
         p, q = b + u * t - ctr, b + v * t - ctr
         ang = math.acos(np.clip(p @ q / r**2, -1, 1))
-        for k in np.linspace(0, 1, 9):
+        for k in np.linspace(0, 1, 17):
             out.append(ctr + (math.sin((1 - k) * ang) * p + math.sin(k * ang) * q) / math.sin(ang))
     return out + [pts[-1]]
 
@@ -192,13 +206,84 @@ def lathe(center, profile, seg=64):
                 f = np.cross(tri[1] - tri[0], tri[2] - tri[0])
                 if np.linalg.norm(f) < 1e-9:
                     continue
+                slope = np.array([y1 - y0, r0 - r1]) / (math.hypot(y1 - y0, r0 - r1) + 1e-9)
+                ns = []
+                for v in tri:
+                    d = v - c
+                    rr = math.hypot(d[0], d[2])
+                    w = math.atan2(d[2], d[0]) if rr > 1e-6 else (p + q) / 2
+                    ns.append(np.array([math.cos(w) * slope[0], slope[1], math.sin(w) * slope[0]]))
                 tris.append(tri)
-                nrm.append([f / np.linalg.norm(f)] * 3)
+                nrm.append(ns)
     return np.array(tris), np.array(nrm)
 
 
+def grid(P, N=None):
+    """Triangles for a grid of points, shape (rows, cols, 3), smooth shaded."""
+    P = np.asarray(P, float)
+    n = np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1))
+    n /= np.linalg.norm(n, axis=-1, keepdims=True) + 1e-9
+    f = lambda A: np.concatenate([np.stack([A[:-1, :-1], A[1:, :-1], A[1:, 1:]], 2).reshape(-1, 3, 3),
+                                  np.stack([A[:-1, :-1], A[1:, 1:], A[:-1, 1:]], 2).reshape(-1, 3, 3)])
+    return f(P), f(n)
+
+
+def seat(y):
+    """Reclined bucket seat from a side profile."""
+    c = np.array(fillet([np.array(p, float) for p in ((37, 0, 19.5), (17.5, 0, 17.6), (9.6, 0, 43))], 5))
+    out = []
+    for half, lift in ((8.6, 0), ):
+        ys = np.linspace(-half, half, 15)
+        t = np.gradient(c, axis=0)
+        t /= np.linalg.norm(t, axis=1, keepdims=True)
+        up = np.stack([t[:, 2], 0 * t[:, 0], -t[:, 0]], 1)
+        P = np.array([[p + u * (2.3 * abs(v / half) ** 4) + (0, y + v, 0) for v in ys] for p, u in zip(c, up)])
+        out.append(grid(P))
+        out.append(grid(P - up[:, None] * 2.0))
+        for e in (0, -1):
+            out.append(grid(np.stack([P[:, e], P[:, e] - up * 2.0], 1)))
+            out.append(grid(np.stack([P[e], P[e] - up[e] * 2.0], 1)))
+    return [np.concatenate(k) for k in zip(*out)]
+
+
+def body():
+    """Ghost skins for the look only: (mesh, color, alpha)."""
+    arc = np.array(fillet([np.array(q, float) for q in ARC], ARC_R))
+    k = np.r_[0, np.cumsum(np.linalg.norm(np.diff(arc, axis=0), axis=1))]
+    u = np.linspace(0, k[-1], 160)
+    A = np.stack([np.interp(u, k, arc[:, i]) for i in range(3)], 1)
+    v = np.linspace(-1, 1, 21)
+
+    def top(lo, hi, crown):
+        a = A[(A[:, 0] <= hi) & (A[:, 0] >= lo)]
+        return grid([[(p[0], (p[1] + .5) * w, p[2] + .8 + crown * (1 - w * w)) for w in v] for p in a])
+
+    def side(s, lo, hi, zlow, ylow):
+        a = A[(A[:, 0] <= hi) & (A[:, 0] >= lo)]
+        w = np.linspace(0, 1, 9)
+        return grid([[(p[0], s * ((p[1] + .8) * (1 - q) + (ylow(p[0]) + 1) * q), p[2] * (1 - q) + zlow(p[0]) * q) for q in w] for p in a])
+    red, glass = (.80, .10, .12), (.30, .48, .60)
+    P, G = .93, .38
+    out = [(top(62, 97, 1.4), red, P), (top(34, 62.6, 0), glass, G), (top(4, 34.6, 1.0), red, P),
+           (top(-23.5, 4.6, .8), glass, G), (top(-29, -23, .4), red, P)]
+    for s in (-1, 1):
+        out.append((side(s, 62, 94, lambda x: np.interp(x, [62, 82, 92], [7, 7, 12.6]), lambda x: np.interp(x, [62, 68, 94], [19, 10, 9.5])), red, P))
+        out.append((side(s, -29, 5, lambda x: np.interp(x, [-28, -6, 12], [23, 17.5, 15]), lambda x: Y_TAIL), red, P))
+        x = np.linspace(11, 62, 40)
+        zt = np.interp(x, [11, 32, 44, 62], [15.5, 14.5, 15, 21.5])
+        yt = np.interp(x, [11, 50, 62], [24.7, 24.7, 21.3])
+        out.append((grid([[(a, s * (b - .8 * q), c * (1 - q) + 6 * q) for q in np.linspace(0, 1, 7)] for a, b, c in zip(x, yt, zt)]), red, P))
+    for s in (-1, 1):
+        for x in (0, WHEELBASE):      # fenders
+            a = np.radians(np.linspace(8, 172, 40))
+            q = np.linspace(-1, 1, 11)
+            out.append((grid([[(x + (12.3 - 1.3 * w**4) * math.cos(t), s * (TRACK / 2 + .3 + 4.7 * w),
+                                TIRE_D / 2 + (13.2 - 1.3 * w**4) * math.sin(t)) for w in q] for t in a]), red, P))
+    return [((T, N, c), al) for (T, N), c, al in out]
+
+
 # ---------- renderer ----------
-def render(meshes, eye, target, fname, w=1800, h=1200, fov=27, ss=2):
+def render(meshes, eye, target, fname, ghosts=(), w=1800, h=1100, fov=23, ss=2):
     W, H = w * ss, h * ss
     eye, target = np.array(eye, float), np.array(target, float)
     f = target - eye
@@ -224,44 +309,53 @@ def render(meshes, eye, target, fname, w=1800, h=1200, fov=27, ss=2):
     sh = cv2.GaussianBlur(cv2.resize(shadow, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 5)
     img *= 1 - 0.38 * (cv2.resize(sh, (W, H)).astype(np.float32) / 255)[..., None]
     zb = np.full((H, W), np.inf, np.float32)
-    for T, N, col in meshes:
-        P = proj(T)
-        for p, n in zip(P, N):
-            x0, y0 = np.maximum(np.floor(p[:, :2].min(0)).astype(int), 0)
-            x1, y1 = np.minimum(np.ceil(p[:, :2].max(0)).astype(int) + 1, (W, H))
-            if x0 >= x1 or y0 >= y1:
-                continue
-            (ax, ay, az), (bx, by, bz), (cx, cy, cz) = p
-            D = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
-            if abs(D) < 1e-6:
-                continue
-            X, Y = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5)
-            a = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / D
-            b = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / D
-            c = 1 - a - b
-            iz = a / az + b / bz + c / cz
-            z = 1 / np.where(iz > 0, iz, 1e-9)
-            m = (a >= 0) & (b >= 0) & (c >= 0) & (z < zb[y0:y1, x0:x1])
-            if not m.any():
-                continue
-            nn = a[m][:, None] * n[0] + b[m][:, None] * n[1] + c[m][:, None] * n[2]
-            nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9
-            nn[nn @ f > 0] *= -1
-            half = light - f
-            half /= np.linalg.norm(half)
-            s = 0.40 + 0.18 * (nn @ -f).clip(0) + 0.50 * (nn @ light).clip(0)
-            spec = 0.22 * (nn @ half).clip(0) ** 30
-            img[y0:y1, x0:x1][m] = np.array(col) * s[:, None] + spec[:, None]
-            zb[y0:y1, x0:x1][m] = z[m]
+
+    def draw(meshes, img, zb):
+        for T, N, col in meshes:
+            P = proj(T)
+            for p, n in zip(P, N):
+                x0, y0 = np.maximum(np.floor(p[:, :2].min(0)).astype(int), 0)
+                x1, y1 = np.minimum(np.ceil(p[:, :2].max(0)).astype(int) + 1, (W, H))
+                if x0 >= x1 or y0 >= y1:
+                    continue
+                (ax, ay, az), (bx, by, bz), (cx, cy, cz) = p
+                D = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+                if abs(D) < 1e-6:
+                    continue
+                X, Y = np.meshgrid(np.arange(x0, x1) + .5, np.arange(y0, y1) + .5)
+                a = ((by - cy) * (X - cx) + (cx - bx) * (Y - cy)) / D
+                b = ((cy - ay) * (X - cx) + (ax - cx) * (Y - cy)) / D
+                c = 1 - a - b
+                iz = a / az + b / bz + c / cz
+                z = 1 / np.where(iz > 0, iz, 1e-9)
+                m = (a >= 0) & (b >= 0) & (c >= 0) & (z < zb[y0:y1, x0:x1])
+                if not m.any():
+                    continue
+                nn = a[m][:, None] * n[0] + b[m][:, None] * n[1] + c[m][:, None] * n[2]
+                nn /= np.linalg.norm(nn, axis=1, keepdims=True) + 1e-9
+                nn[nn @ f > 0] *= -1
+                half = light - f
+                half /= np.linalg.norm(half)
+                s = 0.40 + 0.18 * (nn @ -f).clip(0) + 0.50 * (nn @ light).clip(0)
+                spec = 0.22 * (nn @ half).clip(0) ** 30
+                img[y0:y1, x0:x1][m] = np.array(col) * s[:, None] + spec[:, None]
+                zb[y0:y1, x0:x1][m] = z[m]
+
+    draw(meshes, img, zb)
     z = np.where(np.isinf(zb), 1e4, zb)
     e = np.zeros((H, W), bool)
     e[1:] |= np.abs(np.diff(z, axis=0)) > 1.5
     e[:, 1:] |= np.abs(np.diff(z, axis=1)) > 1.5
     img[e] *= 0.45
+    for alpha in sorted({al for _, al in ghosts}, reverse=True):   # see-through skins, solid first
+        layer, z2 = img.copy(), zb.copy()
+        draw([m for m, al in ghosts if al == alpha], layer, z2)
+        img = np.where((z2 < zb)[..., None], img * (1 - alpha) + layer * alpha, img)
     out = cv2.resize(np.clip(img, 0, 1), (w, h), interpolation=cv2.INTER_AREA)
     out = (out[..., ::-1] * 255).astype(np.uint8).copy()
+    title = "Low-speed EV, body idea on frame rev B" if ghosts else "Low-speed EV frame, concept rev B"
     font = cv2.FONT_HERSHEY_SIMPLEX
-    cv2.putText(out, "Low-speed EV frame, concept rev A", (50, 70), font, 1.25, (40, 40, 40), 2, cv2.LINE_AA)
+    cv2.putText(out, title, (50, 70), font, 1.25, (40, 40, 40), 2, cv2.LINE_AA)
     cv2.putText(out, "Not structurally analyzed. Do not fabricate from this image.", (50, 112), font, .75, (60, 60, 60), 1, cv2.LINE_AA)
     for i, k in enumerate(("SQ2", "SQ15", "RD15")):
         y = h - 130 + i * 38
@@ -289,24 +383,23 @@ def three_view(paths):
         ax.annotate("", a, b, annotation_clip=False, arrowprops=dict(arrowstyle="<->", color="k", lw=1))
         ax.text((a[0] + b[0]) / 2 + off[0], (a[1] + b[1]) / 2 + off[1], text, ha="center", va="center",
                 fontsize=11, bbox=dict(fc="white", ec="none", pad=1.5))
+    allp = np.concatenate([p for _, p in paths])
+    lo, hi = allp.min(0) - .75, allp.max(0) + .75
     dim(side, (0, -5), (75, -5), "75 wheelbase", (0, 0))
-    dim(side, (X_REAR - 1, -12), (X_NOSE + 1, -12), f"{X_NOSE - X_REAR + 2:.0f} frame length", (0, 0))
-    dim(side, (98, 0), (98, Z_ROOF + .75), f"{Z_ROOF + .75:.1f}", (0, 0))
-    dim(side, (X_BACK, 67), (X_MID, 67), "34 roof", (0, 0))
+    dim(side, (lo[0], -12), (hi[0], -12), f"{hi[0] - lo[0]:.0f} frame length", (0, 0))
+    dim(side, (106, 0), (106, hi[2]), f"{hi[2]:.0f}", (0, 0))
     dim(front, (-21, -5), (21, -5), "42 track", (0, 0))
-    dim(front, (-25, -12), (25, -12), "50 over sills and tires", (0, 0))
+    dim(front, (-25, -12), (25, -12), "50 over tires", (0, 0))
     dim(front, (32, 0), (32, 6), "6", (4, 0))
-    dim(top, (X_BACK, -32), (X_FIRE, -32), "50 cabin", (0, 0))
-    dim(top, (X_FIRE, 32), (X_NOSE, 32), "28 nose", (0, 0))
-    dim(top, (X_REAR, 32), (X_BACK, 32), "28 tail", (0, 0))
+    dim(top, (X_BACK, -32), (X_FIRE, -32), "50 cabin floor", (0, 0))
     for ax, t in ((side, "Side (front at right)"), (front, "Front"), (top, "Top (front at right)")):
         ax.set_aspect("equal")
-        ax.set_xlim(*((-36, 42) if ax is front else (-22, 104)))
+        ax.set_xlim(*((-36, 42) if ax is front else (-36, 111)))
         ax.set_ylim(*((-38, 38) if ax is top else (-16, 72)))
         ax.set_title(t, fontsize=13)
         ax.axis("off")
     axs[1, 1].axis("off")
-    axs[1, 1].text(0, .85, "Low-speed EV frame, concept rev A\n\nInches. Long dimensions to tube centerlines\nunless noted.\n"
+    axs[1, 1].text(0, .85, "Low-speed EV frame, concept rev B\n\nInches. Long dimensions to tube centerlines\nunless noted.\n"
                    "Gray = tires (18 x 8).\n\nNo structural analysis has been done.\nNot a fabrication drawing.", fontsize=12.5, va="top")
     fig.tight_layout()
     fig.savefig(IMG / "frame-dimensions.png", dpi=110, facecolor="white")
@@ -316,9 +409,9 @@ def main():
     IMG.mkdir(exist_ok=True)
     build()
     meshes, paths, rows, tot = [], [], [], {}
-    for name, stock, pts in MEMBERS:
+    for name, stock, pts, rad in MEMBERS:
         shape, size, wall = STOCK[stock]
-        path = fillet(pts, BEND_R) if len(pts) > 2 else pts
+        path = fillet(pts, rad) if len(pts) > 2 else pts
         T, N = sweep(path, shape, size, wall)
         meshes.append((T, N, COLOR[stock]))
         paths.append((stock, np.array(path)))
@@ -340,8 +433,8 @@ def main():
     nf /= np.linalg.norm(nf, axis=1, keepdims=True) + 1e-12
     rec = np.zeros(len(frame), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
     rec["n"], rec["v"] = nf, frame
-    with open(HERE / "frame-rev-a.stl", "wb") as fh:
-        fh.write(b"low-speed-ev frame rev A, inches".ljust(80) + np.uint32(len(frame)).tobytes() + rec.tobytes())
+    with open(HERE / "frame-rev-b.stl", "wb") as fh:
+        fh.write(b"low-speed-ev frame rev B, inches".ljust(80) + np.uint32(len(frame)).tobytes() + rec.tobytes())
     # reference shapes, not in the STL
     ref = []
     R, HW = TIRE_D / 2, TIRE_W / 2
@@ -350,12 +443,12 @@ def main():
             c = (x, s * TRACK / 2, R)
             ref.append((*lathe(c, [(5.1, -HW), (R - .9, -HW), (R, -HW + 1), (R, HW - 1), (R - .9, HW), (5.1, HW)]), (.17, .17, .18)))
             ref.append((*lathe(c, [(0, -2.4), (5.1, -3.2), (5.1, 3.2), (0, 2.4)]), (.72, .73, .75)))
-    ref.append((*box((15, -20, 8.2), (28, 20, 15.8)), (.55, .72, .22)))
-    for s in (-1, 1):
-        ref.append((*box((13.5, s * 12 - 9, 18), (31.5, s * 12 + 9, 21)), (.35, .35, .38)))
-        ref.append((*box((13, s * 12 - 9, 21), (16, s * 12 + 9, 41)), (.35, .35, .38)))
-    render(meshes + ref, (215, 165, 105), (37, 0, 26), "frame-render.png")
-    render(meshes + ref, (-140, 165, 110), (34, 0, 26), "frame-render-rear.png")
+    ref.append((*box((14.5, -20, 8.2), (30.5, 20, 13.8)), (.55, .72, .22)))
+    for y in (-11.3, 11.3):
+        ref.append((*seat(y), (.20, .20, .23)))
+    render(meshes + ref, (225, 170, 72), (36, 0, 24), "frame-render.png")
+    render(meshes + ref, (-155, 180, 80), (33, 0, 24), "frame-render-rear.png")
+    render(meshes + ref, (225, 170, 72), (36, 0, 24), "body-concept.png", ghosts=body())
     three_view(paths)
     for k, (L, lb) in tot.items():
         print(f"{NAMES[k]:30s} {L/12:6.1f} ft {lb:6.1f} lb")

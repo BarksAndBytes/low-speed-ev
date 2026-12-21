@@ -1,6 +1,7 @@
-# Frame, concept revision A
+# Frame, concept revision B
 
 ![Rear view](../images/frame-render-rear.png)
+![Body idea](../images/body-concept.png)
 ![Dimensions](../images/frame-dimensions.png)
 
 > **Not a fabrication drawing.** No structural, crash, rollover or fatigue analysis has been done.
@@ -17,11 +18,35 @@ Total is about 265 lb before brackets and welds. Lengths are in [cut-list.csv](.
 
 ## Layout
 
-- Battery box sits across the car under both seats. It is drawn 40 x 13 x 7.6 in, for eight Ryobi packs side by side.
-- Shoulder belts anchor to the bar behind the seats, and lap belts to the floor structure. Anchor brackets are not drawn.
-- The nose is narrow, so the front wheels can steer about 30 degrees.
-- The windshield opening is flat, to suit flat laminated glass.
-- The sides are open. Door mounts are not drawn.
+- **Side arcs:** each side has one continuous line from nose, over the windshield and roof, to a cut-off tail. Each is about 13 ft of tube, so plan on a splice or a bending shop.
+- **Main hoop:** leans back about 7 degrees behind the seats.
+- **Windshield:** the pillars have a straight section about 31 in long, raked about 43 degrees, so the glass can stay flat.
+- **Seats:** reclined to fit the lower roof.
+- **Side bars:** low bars sweep from dash to hip. You step over them.
+- **Battery box:** 40 x 16 x 5.6 in, across the car under both seats. A Ryobi 12Ah pack is about 5.1 in tall, so check that the docks fit.
+- **Belts:** shoulder belts anchor to the bar behind the seats and lap belts to the floor structure. Brackets are not drawn.
+- **Nose:** narrow, so the front wheels can steer about 30 degrees.
+
+## Changes from revision A
+
+| | A | B |
+|---|---|---|
+| Height | 62 in | 59 in |
+| Length | 108 in | 127 in |
+| Frame weight | 265 lb | 265 lb |
+| Side structure | Separate straight pieces | Continuous curves |
+
+Revision A is in the git history.
+
+## Check with a full-size mockup
+
+Tape or cardboard is enough. Sit in it before bending tube.
+
+- Headroom: the arcs are about 57 in off the ground above the seats
+- Upward view past the windshield header, especially to traffic lights
+- Glare and wiper coverage on the raked glass
+- Getting in over the side bar
+- Foot room between the front wheels
 
 ## Still to design
 
@@ -29,7 +54,7 @@ Total is about 265 lb before brackets and welds. Lengths are in [cut-list.csv](.
 - Steering rack, column and pedals
 - Rear axle, motor and torque mounts
 - Belt anchors and gussets
-- Side impact protection
+- Side impact protection beyond the single side bar
 - Body, glass and door mounts
 
 ## Changing it
@@ -41,4 +66,4 @@ pip install numpy opencv-python matplotlib
 python3 cad/frame.py
 ```
 
-This rebuilds the images, the cut list and `frame-rev-a.stl`. The STL is in inches. Its tubes overlap at the joints, so use it as a reference, not for toolpaths.
+This rebuilds the images, the cut list and `frame-rev-b.stl`. The STL is in inches. Its tubes overlap at the joints, so use it as a reference, not for toolpaths.
