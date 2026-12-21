@@ -10,7 +10,8 @@ NH calls this a [neighborhood electric vehicle](https://gc.nh.gov/rsa/html/XXI/2
 
 From [RSA 266:114](https://gc.nh.gov/rsa/html/XXI/266/266-114.htm) and [49 CFR 571.500](https://www.law.cornell.edu/cfr/text/49/571.500):
 
-- [ ] Headlamps, tail lamps, stop lamps
+- [ ] Headlamps with lens centers [24 to 54 in](https://law.justia.com/codes/new-hampshire/title-xxi/chapter-266/section-266-31/) above the ground (drawn at 27 in)
+- [ ] Tail lamps, stop lamps
 - [ ] Front and rear turn signals
 - [ ] Red reflectors: each side and rear
 - [ ] Driver-side exterior mirror and interior mirror

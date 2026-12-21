@@ -14,15 +14,15 @@ Per 12Ah pack: [432 Wh](https://images.thdstatic.com/catalog/pdfImages/0f/0fc4af
 | **8** | **2.8 kWh** | **5.8 kW** | **$2,872** |
 | 12 | 4.1 kWh | 8.6 kW | $4,308 |
 
-Estimated need at 1,300 lb, from the battery:
+Estimated need with two people, from the battery (see [ANALYSIS.md](ANALYSIS.md)):
 
 | Case | Power |
 |---|---|
-| 24 mph, flat | 2.2 kW |
-| 24 mph, 5% grade | 5.8 kW |
-| 13 mph, 10% grade | 4.7 kW |
+| 24 mph, flat | about 2.8 kW |
+| 17 mph, 5% grade | 5 kW, the limit |
+| 11 mph, 10% grade | 5 kW, the limit |
 
-The commute needs an estimated 1.5-2 kWh a day. Eight packs cover it, with little left for winter heat.
+A 10-mile day needs an estimated 1.2-1.3 kWh, or 1.7 kWh with the heater on. Eight packs are sized for current more than range.
 
 20 A per pack is a cautious assumption, not a Ryobi rating. One builder saw [6Ah packs shut off at 22-24 A](https://endless-sphere.com/sphere/threads/ryobi-40vs-what-works-and-doesnt.111270/). No 12Ah figure was found.
 

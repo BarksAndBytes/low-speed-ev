@@ -1,10 +1,10 @@
 member,stock_in,centerline_length_in,bends,weight_lb
-Main rail L,2 x 2 x 0.083 square,75.00,0,13.5
-Main rail R,2 x 2 x 0.083 square,75.00,0,13.5
+Main rail L,2 x 2 x 0.083 square,76.50,0,13.8
+Main rail R,2 x 2 x 0.083 square,76.50,0,13.8
 Nose kick L,2 x 2 x 0.083 square,12.58,0,2.3
 Nose kick R,2 x 2 x 0.083 square,12.58,0,2.3
-Sill L,2 x 2 x 0.083 square,55.00,0,9.9
-Sill R,2 x 2 x 0.083 square,55.00,0,9.9
+Sill L,2 x 2 x 0.083 square,53.50,0,9.7
+Sill R,2 x 2 x 0.083 square,53.50,0,9.7
 Floor cross rear,2 x 2 x 0.083 square,47.00,0,8.5
 Floor cross seat,2 x 2 x 0.083 square,47.00,0,8.5
 Floor cross mid,2 x 2 x 0.083 square,47.00,0,8.5
@@ -12,61 +12,70 @@ Floor cross front,2 x 2 x 0.083 square,47.00,0,8.5
 Deck cross,2 x 2 x 0.083 square,47.00,0,8.5
 Bulkhead post L,2 x 2 x 0.083 square,9.00,0,1.6
 Bulkhead post R,2 x 2 x 0.083 square,9.00,0,1.6
-Side post L,1.5 x 1.5 x 0.083 square,9.00,0,1.2
-Side post R,1.5 x 1.5 x 0.083 square,9.00,0,1.2
-Side bar rear L,1.5 OD x 0.095 round (DOM),18.80,0,2.2
-Side bar rear R,1.5 OD x 0.095 round (DOM),18.80,0,2.2
+Side post L,2 x 2 x 0.083 square,9.00,0,1.6
+Side post R,2 x 2 x 0.083 square,9.00,0,1.6
+Side bar rear L,1.5 OD x 0.095 round (DOM),17.30,0,2.1
+Side bar rear R,1.5 OD x 0.095 round (DOM),17.30,0,2.1
 Side bar front L,1.5 OD x 0.095 round (DOM),37.12,0,4.4
 Side bar front R,1.5 OD x 0.095 round (DOM),37.12,0,4.4
 Tunnel rail L,1.5 x 1.5 x 0.083 square,37.00,0,4.9
 Tunnel rail R,1.5 x 1.5 x 0.083 square,37.00,0,4.9
-Shoulder front L,1.5 OD x 0.095 round (DOM),35.46,0,4.2
-Shoulder front R,1.5 OD x 0.095 round (DOM),35.46,0,4.2
+Shoulder front L,1.5 OD x 0.095 round (DOM),38.31,0,4.6
+Shoulder front R,1.5 OD x 0.095 round (DOM),38.31,0,4.6
 Prow L,1.5 OD x 0.095 round (DOM),12.71,0,1.5
 Prow R,1.5 OD x 0.095 round (DOM),12.71,0,1.5
-Nose end post L,1.5 x 1.5 x 0.083 square,5.10,0,0.7
-Nose end post R,1.5 x 1.5 x 0.083 square,5.10,0,0.7
-Nose cross lower,1.5 x 1.5 x 0.083 square,22.00,0,2.9
-Nose upper L,1.5 x 1.5 x 0.083 square,20.00,0,2.7
-Nose upper R,1.5 x 1.5 x 0.083 square,20.00,0,2.7
-Nose upper tip L,1.5 x 1.5 x 0.083 square,11.67,0,1.6
-Nose upper tip R,1.5 x 1.5 x 0.083 square,11.67,0,1.6
+Nose end post L,1.5 x 1.5 x 0.083 square,6.32,0,0.8
+Nose end post R,1.5 x 1.5 x 0.083 square,6.32,0,0.8
+Nose cross lower,1.5 x 1.5 x 0.083 square,20.00,0,2.7
+Nose upper L,1.5 x 1.5 x 0.083 square,23.00,0,3.1
+Nose upper R,1.5 x 1.5 x 0.083 square,23.00,0,3.1
+Nose upper tip L,1.5 x 1.5 x 0.083 square,11.93,0,1.6
+Nose upper tip R,1.5 x 1.5 x 0.083 square,11.93,0,1.6
 Nose post rear L,1.5 x 1.5 x 0.083 square,10.00,0,1.3
 Nose post rear R,1.5 x 1.5 x 0.083 square,10.00,0,1.3
-Nose outrigger rear L,1.5 x 1.5 x 0.083 square,14.60,0,1.9
-Nose outrigger rear R,1.5 x 1.5 x 0.083 square,14.60,0,1.9
 Nose post front L,1.5 x 1.5 x 0.083 square,10.00,0,1.3
 Nose post front R,1.5 x 1.5 x 0.083 square,10.00,0,1.3
-Nose outrigger front L,1.5 x 1.5 x 0.083 square,7.44,0,1.0
-Nose outrigger front R,1.5 x 1.5 x 0.083 square,7.44,0,1.0
-Nose diagonal L,1.5 x 1.5 x 0.083 square,17.20,0,2.3
-Nose diagonal R,1.5 x 1.5 x 0.083 square,17.20,0,2.3
-Shock cross lower,1.5 x 1.5 x 0.083 square,20.00,0,2.7
-Shock cross upper,1.5 x 1.5 x 0.083 square,20.00,0,2.7
-Firewall post L,1.5 x 1.5 x 0.083 square,22.00,0,2.9
-Firewall post R,1.5 x 1.5 x 0.083 square,22.00,0,2.9
-Dash post L,1.5 OD x 0.095 round (DOM),22.01,0,2.6
-Dash post R,1.5 OD x 0.095 round (DOM),22.01,0,2.6
+Nose outrigger rear L,1.5 x 1.5 x 0.083 square,17.07,0,2.3
+Nose outrigger rear R,1.5 x 1.5 x 0.083 square,17.07,0,2.3
+Nose outrigger front L,1.5 x 1.5 x 0.083 square,5.13,0,0.7
+Nose outrigger front R,1.5 x 1.5 x 0.083 square,5.13,0,0.7
+Nose diagonal L,1.5 x 1.5 x 0.083 square,19.72,0,2.6
+Nose diagonal R,1.5 x 1.5 x 0.083 square,19.72,0,2.6
+Shock cross lower,1.5 x 1.5 x 0.083 square,18.00,0,2.4
+Shock cross upper,1.5 x 1.5 x 0.083 square,18.00,0,2.4
+Shock tower L,1.5 x 1.5 x 0.083 square,6.00,0,0.8
+Shock tower R,1.5 x 1.5 x 0.083 square,6.00,0,0.8
+Shock tower brace L,1.5 x 1.5 x 0.083 square,16.38,0,2.2
+Shock tower brace R,1.5 x 1.5 x 0.083 square,16.38,0,2.2
+Shock tower cross,1.5 x 1.5 x 0.083 square,18.00,0,2.4
+Firewall post L,1.5 x 1.5 x 0.083 square,23.50,0,3.1
+Firewall post R,1.5 x 1.5 x 0.083 square,23.50,0,3.1
+Dash post L,1.5 OD x 0.095 round (DOM),23.51,0,2.8
+Dash post R,1.5 OD x 0.095 round (DOM),23.51,0,2.8
 Dash bar,1.5 OD x 0.095 round (DOM),46.00,0,5.5
-Windshield pillar L,1.5 OD x 0.095 round (DOM),33.56,0,4.0
-Windshield pillar R,1.5 OD x 0.095 round (DOM),33.56,0,4.0
+Windshield pillar L,1.5 OD x 0.095 round (DOM),32.80,0,3.9
+Windshield pillar R,1.5 OD x 0.095 round (DOM),32.80,0,3.9
 Windshield header,1.5 OD x 0.095 round (DOM),34.00,0,4.0
 Roof rail L,1.5 OD x 0.095 round (DOM),31.04,0,3.7
 Roof rail R,1.5 OD x 0.095 round (DOM),31.04,0,3.7
-Main hoop,1.5 OD x 0.095 round (DOM),121.69,4,14.5
+Main hoop,1.5 OD x 0.095 round (DOM),122.04,4,14.5
 Shoulder belt bar,1.5 OD x 0.095 round (DOM),47.40,0,5.6
-Hoop diagonal,1.5 OD x 0.095 round (DOM),50.26,0,6.0
+Belt post L,1.5 OD x 0.095 round (DOM),17.48,0,2.1
+Belt post R,1.5 OD x 0.095 round (DOM),17.48,0,2.1
+Belt brace L,1.5 OD x 0.095 round (DOM),21.29,0,2.5
+Belt brace R,1.5 OD x 0.095 round (DOM),21.29,0,2.5
+Hoop diagonal,1.5 OD x 0.095 round (DOM),50.29,0,6.0
 Roof diagonal,1.5 OD x 0.095 round (DOM),46.04,0,5.5
-Tail rail L,2 x 2 x 0.083 square,32.39,0,5.8
-Tail rail R,2 x 2 x 0.083 square,32.39,0,5.8
+Tail rail L,2 x 2 x 0.083 square,33.87,0,6.1
+Tail rail R,2 x 2 x 0.083 square,33.87,0,6.1
 Fastback L,1.5 OD x 0.095 round (DOM),35.34,0,4.2
 Fastback R,1.5 OD x 0.095 round (DOM),35.34,0,4.2
-Shoulder rear L,1.5 OD x 0.095 round (DOM),34.99,0,4.2
-Shoulder rear R,1.5 OD x 0.095 round (DOM),34.99,0,4.2
+Shoulder rear L,1.5 OD x 0.095 round (DOM),35.97,0,4.3
+Shoulder rear R,1.5 OD x 0.095 round (DOM),35.97,0,4.3
 Tail post L,1.5 OD x 0.095 round (DOM),13.27,0,1.6
 Tail post R,1.5 OD x 0.095 round (DOM),13.27,0,1.6
-Tail brace L,1.5 OD x 0.095 round (DOM),33.23,0,4.0
-Tail brace R,1.5 OD x 0.095 round (DOM),33.23,0,4.0
+Tail brace L,1.5 OD x 0.095 round (DOM),34.14,0,4.1
+Tail brace R,1.5 OD x 0.095 round (DOM),34.14,0,4.1
 Tail cross upper,1.5 OD x 0.095 round (DOM),34.00,0,4.0
 Tail cross lower,1.5 OD x 0.095 round (DOM),26.00,0,3.1
 Tail cross mid,2 x 2 x 0.083 square,26.00,0,4.7

@@ -1,0 +1,61 @@
+{
+  "cases": {
+    "Static, 1 g": {
+      "utilization": 0.05,
+      "stress_ksi": 2.5,
+      "member": "Nose upper R",
+      "max_move_in": 0.01,
+      "safety_factor": 18.3
+    },
+    "Bump, 3 g vertical": {
+      "utilization": 0.16,
+      "stress_ksi": 7.4,
+      "member": "Nose upper R",
+      "max_move_in": 0.03,
+      "safety_factor": 6.1
+    },
+    "Braking 0.8 g + 1 g vertical": {
+      "utilization": 0.07,
+      "stress_ksi": 3.0,
+      "member": "Bulkhead post L",
+      "max_move_in": 0.01,
+      "safety_factor": 14.8
+    },
+    "Cornering 0.8 g + 1 g vertical": {
+      "utilization": 0.09,
+      "stress_ksi": 4.2,
+      "member": "Nose upper R",
+      "max_move_in": 0.01,
+      "safety_factor": 10.8
+    },
+    "One front wheel on 3 g bump": {
+      "utilization": 0.17,
+      "stress_ksi": 7.6,
+      "member": "Nose upper L",
+      "max_move_in": 0.06,
+      "safety_factor": 5.9
+    },
+    "Roof, 1.5 x car weight on one corner": {
+      "utilization": 0.72,
+      "stress_ksi": 39.4,
+      "member": "Main hoop",
+      "max_move_in": 0.12,
+      "safety_factor": 1.4
+    },
+    "Belts, 3000 lb shoulder and lap each seat": {
+      "utilization": 0.67,
+      "stress_ksi": 30.0,
+      "member": "Tail rail L",
+      "max_move_in": 0.06,
+      "safety_factor": 1.5
+    },
+    "Side hit, 2000 lb at side bar": {
+      "utilization": 0.69,
+      "stress_ksi": 31.0,
+      "member": "Side post L",
+      "max_move_in": 0.09,
+      "safety_factor": 1.4
+    }
+  },
+  "torsion_ftlb_per_deg": 4770
+}

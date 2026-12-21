@@ -1,0 +1,410 @@
+{
+  "assumptions": {
+    "crr": 0.016,
+    "cda": 1.05,
+    "rho": 1.25,
+    "ratio": 12.44,
+    "tire_in": 9.942499999999999,
+    "eff_gear": 0.94,
+    "eff_motor": 0.8,
+    "eff_ctrl": 0.96,
+    "packs": 8,
+    "pack_wh": 432,
+    "pack_v": 36,
+    "pack_amp": 20,
+    "usable": 0.8,
+    "batt_limit": 140,
+    "motor_peak_nm": 42,
+    "motor_rpm": 5200,
+    "aux_w": 160,
+    "heat_w": 1000,
+    "mu": 0.8,
+    "disc_r_in": 3.1,
+    "piston_in": 1.5,
+    "pads_mu": 0.38,
+    "master_in": 0.75,
+    "pedal_ratio": 5.5
+  },
+  "two_up": {
+    "groups": {
+      "frame": 353.4,
+      "fsusp": 40.6,
+      "steer": 19.4,
+      "brake": 45.3,
+      "wheel": 100,
+      "rsusp": 91.0,
+      "seat": 42,
+      "aux": 33.8,
+      "ctrl": 10.1,
+      "heat": 9.5,
+      "motor": 72,
+      "batt": 60.0,
+      "power": 12.5,
+      "alert": 2.6,
+      "glass": 69,
+      "body": 92.6
+    },
+    "empty_lb": 1054,
+    "empty_cg": [
+      36.0,
+      -0.3,
+      17.1
+    ],
+    "loaded_lb": 1424,
+    "loaded_cg": [
+      32.2,
+      -0.2,
+      18.1
+    ],
+    "front_axle_lb": 552,
+    "rear_axle_lb": 872
+  },
+  "driver_only": {
+    "groups": {
+      "frame": 353.4,
+      "fsusp": 40.6,
+      "steer": 19.4,
+      "brake": 45.3,
+      "wheel": 100,
+      "rsusp": 91.0,
+      "seat": 42,
+      "aux": 33.8,
+      "ctrl": 10.1,
+      "heat": 9.5,
+      "motor": 72,
+      "batt": 60.0,
+      "power": 12.5,
+      "alert": 2.6,
+      "glass": 69,
+      "body": 92.6
+    },
+    "empty_lb": 1054,
+    "empty_cg": [
+      36.0,
+      -0.3,
+      17.1
+    ],
+    "loaded_lb": 1254,
+    "loaded_cg": [
+      33.4,
+      1.5,
+      17.8
+    ],
+    "front_axle_lb": 505,
+    "rear_axle_lb": 749
+  },
+  "stability": {
+    "two_up": {
+      "track_over_2h": 1.16
+    },
+    "driver_only": {
+      "track_over_2h": 1.18
+    }
+  },
+  "speed_rpm_at_24mph": 5047,
+  "accel_0_20_s": {
+    "driver": 9.0,
+    "two_up": 10.5
+  },
+  "hill_mph": {
+    "0%": {
+      "driver": 24.0,
+      "two_up": 24.0
+    },
+    "3%": {
+      "driver": 23.8,
+      "two_up": 22.1
+    },
+    "5%": {
+      "driver": 19.0,
+      "two_up": 17.2
+    },
+    "8%": {
+      "driver": 14.1,
+      "two_up": 12.5
+    },
+    "10%": {
+      "driver": 11.9,
+      "two_up": 10.6
+    },
+    "12%": {
+      "driver": 10.3,
+      "two_up": 9.1
+    }
+  },
+  "energy": {
+    "usable_kwh": 2.76,
+    "trips": {
+      "mild, driver only": {
+        "wh_per_mile": 124,
+        "round_trip_kwh": 1.24,
+        "minutes_each_way": 14,
+        "range_miles": 22
+      },
+      "mild, two people": {
+        "wh_per_mile": 134,
+        "round_trip_kwh": 1.34,
+        "minutes_each_way": 14,
+        "range_miles": 21
+      },
+      "winter heat on, driver only": {
+        "wh_per_mile": 171,
+        "round_trip_kwh": 1.71,
+        "minutes_each_way": 14,
+        "range_miles": 16
+      }
+    }
+  },
+  "brakes": {
+    "front_share_pct": {
+      "0.3": 45,
+      "0.5": 50,
+      "0.7": 54,
+      "0.8": 56
+    },
+    "front_psi_at_0_7g": 643,
+    "front_pedal_lb": 52,
+    "stop_ft_from_25": {
+      "0.5": 69,
+      "0.7": 57
+    },
+    "front_only_stop_ft": 83,
+    "rear_only_stop_ft": 78
+  },
+  "steering": {
+    "table": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        0
+      ],
+      [
+        0.25,
+        2.8,
+        2.8,
+        2.7
+      ],
+      [
+        0.5,
+        5.6,
+        5.4,
+        5.4
+      ],
+      [
+        0.75,
+        8.5,
+        8.1,
+        8.0
+      ],
+      [
+        1.0,
+        11.4,
+        10.9,
+        10.6
+      ],
+      [
+        1.25,
+        14.5,
+        13.5,
+        13.2
+      ],
+      [
+        1.5,
+        17.8,
+        16.2,
+        15.8
+      ],
+      [
+        1.75,
+        21.2,
+        19.0,
+        18.6
+      ],
+      [
+        2.0,
+        25.0,
+        21.7,
+        21.4
+      ],
+      [
+        2.25,
+        29.2,
+        24.4,
+        24.5
+      ],
+      [
+        2.5,
+        34.3,
+        27.2,
+        28.2
+      ]
+    ],
+    "rack_travel_each_way_in": 2.0,
+    "inner_deg": 25.0,
+    "outer_deg": 21.7,
+    "curb_to_curb_ft": 39.4
+  },
+  "suspension": {
+    "shock_eye_to_eye_in": 13.6,
+    "motion_ratio": 0.62,
+    "front_corner_sprung_lb": 225,
+    "wheel_rate_lb_in": 66,
+    "spring_rate_lb_in": 180.0,
+    "sag_in": 3.4,
+    "kart_shock_110_sag_in": 5.4,
+    "track_change": [
+      [
+        -1.75,
+        -0.27
+      ],
+      [
+        -1.5,
+        -0.19
+      ],
+      [
+        -1.25,
+        -0.13
+      ],
+      [
+        -1.0,
+        -0.09
+      ],
+      [
+        -0.75,
+        -0.05
+      ],
+      [
+        -0.5,
+        -0.02
+      ],
+      [
+        -0.25,
+        -0.01
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.25,
+        -0.01
+      ],
+      [
+        0.5,
+        -0.02
+      ],
+      [
+        0.75,
+        -0.05
+      ],
+      [
+        1.0,
+        -0.09
+      ],
+      [
+        1.25,
+        -0.13
+      ],
+      [
+        1.5,
+        -0.19
+      ],
+      [
+        1.75,
+        -0.27
+      ]
+    ],
+    "bump_steer_deg": [
+      [
+        -1.75,
+        -0.7
+      ],
+      [
+        -1.5,
+        -0.5
+      ],
+      [
+        -1.25,
+        -0.34
+      ],
+      [
+        -1.0,
+        -0.21
+      ],
+      [
+        -0.75,
+        -0.12
+      ],
+      [
+        -0.5,
+        -0.05
+      ],
+      [
+        -0.25,
+        -0.01
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.25,
+        -0.01
+      ],
+      [
+        0.5,
+        -0.05
+      ],
+      [
+        0.75,
+        -0.12
+      ],
+      [
+        1.0,
+        -0.21
+      ],
+      [
+        1.25,
+        -0.34
+      ],
+      [
+        1.5,
+        -0.5
+      ],
+      [
+        1.75,
+        -0.7
+      ]
+    ],
+    "rear_leaf_rate_lb_in": 106,
+    "lower_joint_lb_at_3g": 1076
+  },
+  "electrical": {
+    "load_w": {
+      "Headlamps": 60,
+      "Tail, brake, signal lamps": 20,
+      "Wiper": 30,
+      "Controls, camera, sounder": 25,
+      "Horn, short use": 40,
+      "Heater fan": 40
+    },
+    "total_w": 215,
+    "amps_12v": 16.8,
+    "cable_drop_v_14ft": {
+      "4 AWG": 0.49,
+      "2 AWG": 0.31,
+      "1/0 AWG": 0.19
+    },
+    "pack_amps_all_8": 17.5,
+    "pack_amps_one_out": 20.0,
+    "backup_minutes_12ah": 61
+  },
+  "view": {
+    "eye_height_in": 39.0,
+    "up_deg": 12.7,
+    "down_deg": -7.7,
+    "nearest_ground_ahead_of_nose_ft": 16.6,
+    "closest_stop_to_see_signal_ft": 61
+  }
+}

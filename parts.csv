@@ -1,0 +1,48 @@
+subsystem,item,build_or_buy,low_usd,high_usd,price_basis,source,note
+Frame and rollover,"2 x 2 x 0.083 square, three 20 ft sticks",build,180,297,listing,https://bbracingllc.com/products/all22182-20,$99 a stick online; local yards may be cheaper
+Frame and rollover,"1.5 x 1.5 x 0.083 square, two 20 ft sticks",build,90,150,estimate,,
+Frame and rollover,"1.5 x 0.095 DOM round, five 20 ft sticks",build,350,600,estimate,,Get local quotes
+Frame and rollover,"Hoop bending, plate, floor sheet, wire, paint",build,230,400,estimate,,
+Body panels,"Aluminum composite, 3 mm, five 4 x 8 sheets",build,322,380,listing,https://blueridgesignsupply.com/products/acm-poly-metal-panel-4x-8-x-3mm,$64-76 a sheet; body area is 102 sq ft
+Body panels,"Rivets, edge trim, brackets",build,60,100,estimate,,
+"Glass, wiper, doors","Laminated AS1 windshield, cut flat",buy,150,350,estimate,,Quote from an auto-glass shop
+"Glass, wiper, doors","Wiper motor, arm and blade",buy,30,90,listing,https://www.amazon.com/12V-UTV-Windshield-Wiper-Kit/dp/B0HRKGW4KD,
+"Glass, wiper, doors","Side and rear windows, polycarbonate",build,100,200,estimate,,
+"Glass, wiper, doors","Door tube, hinges, latches, seals",build,80,160,estimate,,
+Front suspension,"Arm tube, joints, bushings, carrier steel",build,120,200,estimate,,Carrier is a good mill job
+Front suspension,"Coilovers, about 13.5 in, pair",buy,80,160,estimate,,Need about 180 lb/in springs. Common 110 lb/in kart shocks would sag 5 in
+Rear axle and springs,"TXT axle 73500-G01, 12.44:1, with drums",buy,439,520,listing,https://www.ebay.com/shop/ezgo-rear-differential?_nkw=ezgo+rear+differential,"New from about $439, used about $500"
+Rear axle and springs,"Leaf springs, shackles, U-bolts",buy,120,200,estimate,,About 105 lb/in each
+Rear axle and springs,"Rear shocks, pair",buy,48,100,listing,https://cupolathings.com/product/coilover-shock-absorbers/,
+Steering,"Golf-cart steering rack, used",buy,120,250,estimate,,
+Steering,"Column, two U-joints, tie rods, ends",buy,60,130,estimate,,
+Steering,Steering wheel and hub,buy,25,60,estimate,,
+Brakes,"Front disc kit with spindles, TXT",buy,430,550,listing,https://petesgolfcarts.com/product/golf-cart-parts/golf-cart-brake-parts/ezgo-golf-cart-front-disc-brake-kit-medalist-txt/,Needs 10 in or larger wheels
+Brakes,Brake pedal with twin master cylinders,buy,125,260,listing,https://www.chirco.com/single-pedal-assembly-with-dual-master-4-wheel-brakes-fits-dune-buggy-3-4-bore/,
+Brakes,"Lines, hoses, cables, lever, switch, slave cylinder",buy,90,160,estimate,,
+Wheels and tires,Four 10 in wheels with 205/65-10 DOT tires,buy,400,615,listing,https://www.performancepluscarts.com/10-tempest-black-machined-wheels-and-205-65-10-dot-golf-cart-tires-set-of-4/,$550 mounted. Low figure is $260 tires plus plain steel wheels (estimate)
+Motor and controller,"36 V series speed motor, 19 spline",buy,700,740,listing,https://ddmotorsystems.com/EZGO.php,8.6 hp peak
+Motor and controller,"400 A series controller, 12-48 V",buy,665,720,listing,https://alltraxinc.com/product/sr48400/,"Has no regen, which suits Ryobi packs"
+Motor and controller,Forward/reverse switch or contactors,buy,40,120,estimate,,
+Battery,Eight Ryobi 40V 12Ah packs,buy,2872,2872,listing,https://www.ryobitools.com/products/46396040428,$359 each; subtract any owned
+Battery,"Eight pack adapters, 12 AWG",buy,88,112,listing,https://www.ebay.com/itm/261139620298,
+Battery,Eight ideal-diode modules and fuses,buy,80,200,estimate,,"60 V, 30 A or more each"
+Battery,"Tunnel steel, vent, latches, seals",build,40,90,estimate,,
+Battery,Second charger,buy,0,150,estimate,,
+36 V power,"Main contactor, 200 A",buy,33,95,listing,https://www.ebay.com/itm/110705993957,
+36 V power,"36 to 12 V converter, 30 A",buy,45,68,listing,https://www.ebay.com/itm/256164904902,
+36 V power,"Fuse, disconnect, 2 AWG cable, lugs",buy,90,150,estimate,,
+"12 V, lights, horn","DOT 4 x 6 LED headlamps, pair",buy,70,155,listing,https://auxbeam.com/collections/4x6-led-headlights,The cheaper pair does not say DOT in its title
+"12 V, lights, horn","Tail, brake, signal lamps and reflectors",buy,40,90,estimate,,
+"12 V, lights, horn","12 V battery, about 12 Ah",buy,35,60,estimate,,Runs the lights about an hour alone
+"12 V, lights, horn","Horn, fuse box, relays, wire, connectors",buy,80,140,estimate,,
+Pedals and instruments,Accelerator pedal to suit the controller,buy,50,110,estimate,,
+Pedals and instruments,Speedometer/odometer and battery meter,buy,40,90,estimate,,
+Pedals and instruments,"Key, direction, light and signal switches",buy,30,60,estimate,,
+Pedals and instruments,Three mirrors,buy,30,60,estimate,,
+Seats and belts,"Two 3-point retractable belts, FMVSS 209",buy,148,160,listing,https://oemseatbelts.com/products/universal-3-point-retractable-seat-belt,
+Seats and belts,"Seat frames, foam, covers, roll-bar padding",build,100,200,estimate,,
+Camera and alert sounder,Pedestrian alert sounder,buy,76,76,listing,https://www.ebay.com/itm/230570719080,
+Camera and alert sounder,Backup camera and screen,buy,35,75,estimate,,
+Heat and defrost,"Heater element, fan, cutoff, relay",buy,40,100,estimate,,
+Heat and defrost,Ducts and outlets,build,10,25,estimate,,

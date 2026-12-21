@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Low-speed EV 3D model</title>
+<meta name="claude:search" content="Interactive 3D model of a two-seat homemade low-speed electric car. Drag to orbit, slide to pull the car apart, and tap any of 16 subsystems to see its job, weight, build-or-buy choice, parts and prices. An exploded-view CAD viewer and parts catalog.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15181b);--ink:light-dark(#17191b,#eceae4);--soft:light-dark(#5a5f63,#a7adb1);--line:light-dark(#cfcabf,#353b40);--stage:light-dark(#dcd7cb,#22272b);--hot:#e8590c;--on:light-dark(#17191b,#eceae4);--onink:light-dark(#fff,#15181b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Barlow",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed","Barlow",sans-serif;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:baseline;padding:16px 16px 12px}
+h1{font-size:clamp(32px,6vw,46px)}
+header p{margin:0;color:var(--soft)}
+.stage{position:relative;height:min(56vh,620px);background:var(--stage);touch-action:pan-y}
+canvas{display:block;width:100%;height:100%;cursor:grab}
+#fail{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.bar input{width:100%;height:44px;accent-color:var(--hot)}
+.views{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.views button{min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;border-radius:4px;cursor:pointer}
+.views button:hover{border-color:var(--ink)}
+@media(min-width:900px){.bar{grid-template-columns:auto minmax(160px,1fr) auto}.views{grid-column:auto}}
+</style>
+<header><h1>Low-speed EV</h1><p>Concept revision E. Drag to turn, tap a part to inspect it.</p></header>
+<div class="stage"><canvas id="gl" tabindex="0" aria-label="3D model of the car. Arrow keys turn it, plus and minus zoom."></canvas><p id="fail">Loading the model…</p></div>
+<div class="bar"><label for="ex">Pull apart</label><input id="ex" type="range" min="0" max="100" value="0">
+<div class="views"><button data-v="body">Whole car</button><button data-v="chassis">Chassis only</button><button data-v="iso" aria-pressed="false">Selected only</button><button data-v="reset">Reset view</button></div></div>
+<style>
+main{display:grid;gap:24px;padding:20px 16px 40px;max-width:1240px;margin:auto}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 14px;align-content:start}
+#list div{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center}
+#list input{width:22px;height:22px;margin:11px;accent-color:var(--hot)}
+#list button{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:44px;width:100%;padding:0 10px;border:0;background:none;text-align:start;cursor:pointer;border-radius:4px}
+#list i{width:14px;height:14px;border:1px solid var(--soft)}
+#list small{color:var(--soft);font-size:14px}
+#list button[aria-pressed=true]{background:var(--on);color:var(--onink)}
+#list button[aria-pressed=true] small{color:inherit}
+#info h2{font-size:32px}
+#info .key{display:flex;flex-wrap:wrap;gap:2px 28px;margin:8px 0 12px;font-weight:600}
+dl{margin:0 0 14px;display:grid;gap:8px}dt{font-weight:600}dd{margin:0;max-width:65ch}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:9px 8px 9px 0;border-top:1px solid var(--line);text-align:start;vertical-align:top}
+td:last-child,th:last-child{text-align:end;white-space:nowrap;padding-right:0}
+td small{display:block;color:var(--soft);font-size:14px}a{color:inherit;text-underline-offset:3px}
+.foot{color:var(--soft);max-width:70ch;margin:0}
+@media(max-width:899px){#info{order:-1}}
+@media(min-width:900px){main{grid-template-columns:300px minmax(0,1fr);gap:32px 48px}#list{grid-template-columns:1fr}.foot{grid-column:1/-1}}
+</style>
+<main><section id="list" aria-label="Subsystems"></section><section id="info" aria-live="polite"></section>
+<p class="foot" id="foot">Bought parts are drawn as simple shapes at planned sizes. This is a concept: nothing here is approved for building or road use. Prices were seen on 21 December 2026, before tax and most shipping; est. marks an estimate rather than a listing.</p></main>
+<script src="model.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),usd=n=>'$'+n.toLocaleString('en-US');
+const M=window.MODEL,G=M.groups,cv=$('gl'),gl=cv.getContext('webgl',{antialias:true});
+const on={},off={body:[0,0,58],glass:[0,0,36],frame:[0,0,0],fsusp:[34,0,-4],steer:[24,0,22],brake:[0,0,-26],wheel:[0,0,-14],rsusp:[-40,0,-6],motor:[-46,0,20],batt:[0,0,-34],power:[-18,0,-20],aux:[10,0,14],ctrl:[14,0,30],seat:[0,0,20],alert:[38,0,8],heat:[30,0,36]};
+let sel='batt',iso=false,ex=0,yaw=.68,pitch=.36,dist=235,want=0;
+G.forEach(g=>on[g.id]=true);
+const range=g=>{const a=g.items.reduce((s,i)=>s+i[2],0),b=g.items.reduce((s,i)=>s+i[3],0);return a===b?usd(a):usd(a)+'–'+b.toLocaleString('en-US')};
+$('list').innerHTML=G.map(g=>`<div><input type="checkbox" checked id="c-${g.id}" aria-label="Show ${esc(g.name)}"><button data-g="${g.id}" aria-pressed="false"><i style="background:rgb(${g.color.map(c=>Math.round(c*255))})"></i>${esc(g.name)}<small>${g.lb} lb</small></button></div>`).join('');
+function info(){const g=G.find(x=>x.id===sel);
+ $('info').innerHTML=`<h2>${esc(g.name)}</h2><p style="margin:6px 0 0">${esc(g.job)}</p><div class="key"><span>${range(g)}</span><span>${g.lb} lb</span></div><dl><div><dt>Must</dt><dd>${esc(g.must)}</dd></div><div><dt>Low-cost choice</dt><dd>${esc(g.how)}</dd></div><div><dt>Watch</dt><dd>${esc(g.watch)}</dd></div></dl><table><thead><tr><th>Item</th><th>Source</th><th>Price</th></tr></thead><tbody>${g.items.map(i=>`<tr><td>${i[4]?`<a href="${esc(i[4])}">${esc(i[0])}</a>`:esc(i[0])}${i[5]?`<small>${esc(i[5])}</small>`:''}</td><td>${i[1]}</td><td>${i[2]===i[3]?usd(i[2]):usd(i[2])+'–'+i[3].toLocaleString('en-US')}${i[4]?'':'<small>est.</small>'}</td></tr>`).join('')}</tbody></table>`;
+ document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g===sel));}
+$('foot').prepend(`Whole car: ${usd(M.total[0])}–${M.total[1].toLocaleString('en-US')} and ${G.reduce((s,g)=>s+g.lb,0).toLocaleString('en-US')} lb empty. `);
+info();
+if(!gl)$('fail').textContent='This browser cannot show 3D. The parts list below still works.';
+else{
+ gl.getExtension('OES_standard_derivatives');
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const pr=gl.createProgram();
+ gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec3 p;uniform mat4 m;uniform vec3 o;uniform float s;varying vec3 w;void main(){w=p*s+o;gl_Position=m*vec4(w,1.);}'));
+ gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,'#extension GL_OES_standard_derivatives:enable\nprecision highp float;varying vec3 w;uniform vec3 e;uniform vec4 c;uniform float h;void main(){vec3 n=normalize(cross(dFdx(w),dFdy(w)));vec3 v=normalize(e-w);if(dot(n,v)<0.)n=-n;float d=.42+.2*dot(n,v)+.45*max(dot(n,normalize(vec3(.35,.45,1.))),0.);vec3 k=c.rgb*d+h*vec3(.22,.09,.0);gl_FragColor=vec4(k*c.a,c.a);}'));
+ gl.linkProgram(pr);gl.useProgram(pr);
+ const U={};for(const n of['m','o','s','e','c','h'])U[n]=gl.getUniformLocation(pr,n);
+ gl.uniform1f(U.s,M.scale);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'p');gl.linkProgram(pr);gl.useProgram(pr);
+ for(const n in U)U[n]=gl.getUniformLocation(pr,n);gl.uniform1f(U.s,M.scale);
+ for(const g of G)g.buf=g.mesh.map(([c,b])=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const q=new Int16Array(u.buffer),pad=new Int16Array(q.length/3*4);for(let i=0,j=0;i<q.length;i+=3,j+=4){pad[j]=q[i];pad[j+1]=q[i+1];pad[j+2]=q[i+2]}const o=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,o);gl.bufferData(gl.ARRAY_BUFFER,pad,gl.STATIC_DRAW);return{c,o,n:pad.length/4,q}});
+ const T=[40,0,20];
+ const cam=()=>{const e=[T[0]+dist*Math.cos(pitch)*Math.cos(yaw),T[1]+dist*Math.cos(pitch)*Math.sin(yaw),T[2]+dist*Math.sin(pitch)];
+  const nrm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],D=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const z=nrm([e[0]-T[0],e[1]-T[1],e[2]-T[2]]),x=nrm(X([0,0,1],z)),y=X(z,x),as=cv.width/cv.height,f=3.9*Math.min(1,as),n=8,r=1200;
+  const V=[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-D(x,e),-D(y,e),-D(z,e),1],P=[f/as,0,0,0,0,f,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0],m=[];
+  for(let c=0;c<4;c++)for(let i=0;i<4;i++)m[c*4+i]=P[i]*V[c*4]+P[4+i]*V[c*4+1]+P[8+i]*V[c*4+2]+P[12+i]*V[c*4+3];
+  return{e,m}};
+ const vis=g=>on[g.id]&&(!iso||g.id===sel||g.id==='frame');
+ const shift=g=>off[g.id].map(v=>v*ex);
+ let C=cam();
+ function draw(){want=0;const r=Math.min(devicePixelRatio||1,2),w=Math.round(cv.clientWidth*r),h=Math.round(cv.clientHeight*r);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(16640);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  C=cam();gl.uniformMatrix4fv(U.m,false,C.m);gl.uniform3fv(U.e,C.e);
+  const A=g=>iso&&g.id!==sel?.16:g.id==='glass'?.5:1;
+  for(const pass of[0,1])for(const g of G){if(!vis(g))continue;const a=A(g);if((a<1)!==!!pass)continue;gl.depthMask(!pass);gl.uniform3fv(U.o,shift(g));gl.uniform1f(U.h,g.id===sel&&!iso?1:0);
+   for(const b of g.buf){gl.bindBuffer(gl.ARRAY_BUFFER,b.o);gl.vertexAttribPointer(0,3,gl.SHORT,false,8,0);gl.uniform4f(U.c,...b.c,a);gl.drawArrays(gl.TRIANGLES,0,b.n)}}
+  gl.depthMask(true)}
+ const ask=()=>{if(!want)want=requestAnimationFrame(draw)};
+ function pick(cx,cy){const r=cv.getBoundingClientRect(),px=(cx-r.left)/r.width*2-1,py=1-(cy-r.top)/r.height*2,m=C.m,s=M.scale;let best=1e9,hit=null;
+  for(const g of G){if(!vis(g)||(iso&&g.id!==sel))continue;const o=shift(g);for(const b of g.buf){const q=b.q;for(let i=0;i<q.length;i+=9){const P=[];let bad=0;for(let k=0;k<9;k+=3){const x=q[i+k]*s+o[0],y=q[i+k+1]*s+o[1],z=q[i+k+2]*s+o[2],w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<1){bad=1;break}P.push((m[0]*x+m[4]*y+m[8]*z+m[12])/w,(m[1]*x+m[5]*y+m[9]*z+m[13])/w,w)}if(bad)continue;
+   const d=(P[4]-P[7])*(P[0]-P[6])+(P[6]-P[3])*(P[1]-P[7]);if(Math.abs(d)<1e-9)continue;const a=((P[4]-P[7])*(px-P[6])+(P[6]-P[3])*(py-P[7]))/d,c=((P[7]-P[1])*(px-P[6])+(P[0]-P[6])*(py-P[7]))/d,e=1-a-c;if(a<0||c<0||e<0)continue;const w=a*P[2]+c*P[5]+e*P[8];if(w<best){best=w;hit=g.id}}}}
+  return hit}
+ const choose=i=>{sel=i;on[i]=true;$('c-'+i).checked=true;info();ask()};
+ const pts=new Map();let moved=0,gap=0;
+ cv.addEventListener('pointerdown',e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=0;try{cv.setPointerCapture(e.pointerId)}catch{}});
+ cv.addEventListener('pointermove',e=>{const p=pts.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];pts.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===2){const[a,b]=[...pts.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)dist=Math.min(420,Math.max(70,dist*gap/g));gap=g}
+  else{yaw-=dx*.008;if(e.pointerType==='mouse')pitch=Math.min(1.5,Math.max(-.35,pitch+dy*.006))}ask()});
+ const up=e=>{const was=pts.size;pts.delete(e.pointerId);gap=0;if(was===1&&moved<7&&e.type==='pointerup'){const h=pick(e.clientX,e.clientY);if(h)choose(h)}};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&document.activeElement!==cv)return;e.preventDefault();dist=Math.min(420,Math.max(70,dist*Math.exp(e.deltaY*.001)));ask()},{passive:false});
+ cv.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft')yaw+=.12;else if(k==='ArrowRight')yaw-=.12;else if(k==='ArrowUp')pitch=Math.min(1.5,pitch+.1);else if(k==='ArrowDown')pitch=Math.max(-.35,pitch-.1);else if(k==='+'||k==='=')dist=Math.max(70,dist*.9);else if(k==='-')dist=Math.min(420,dist*1.1);else return;e.preventDefault();ask()});
+ const tilt=[['tilt','Tilt',()=>{pitch=pitch>1?.05:pitch+.35}],['near','Zoom in',()=>{dist=Math.max(70,dist*.8)}],['far','Zoom out',()=>{dist=Math.min(420,dist*1.25)}]];
+ const box=document.querySelector('.views');for(const[id,t]of tilt)box.insertAdjacentHTML('beforeend',`<button data-v="${id}">${t}</button>`);
+ $('ex').addEventListener('input',e=>{ex=e.target.value/100;ask()});
+ const setAll=f=>{G.forEach(g=>{on[g.id]=f(g.id);$('c-'+g.id).checked=on[g.id]})};
+ box.addEventListener('click',e=>{const v=e.target.dataset.v;if(!v)return;const t=tilt.find(x=>x[0]===v);
+  if(t)t[2]();else if(v==='body'){setAll(()=>true);iso=false}else if(v==='chassis'){setAll(i=>!['body','glass'].includes(i));iso=false}else if(v==='iso')iso=!iso;else{yaw=.68;pitch=.36;dist=235;ex=0;$('ex').value=0;iso=false}
+  box.querySelector('[data-v=iso]').setAttribute('aria-pressed',iso);box.querySelector('[data-v=iso]').style.background=iso?'var(--hot)':'';ask()});
+ $('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)choose(b.dataset.g)});
+ $('list').addEventListener('change',e=>{on[e.target.id.slice(2)]=e.target.checked;ask()});
+ const ro=new ResizeObserver(ask);ro.observe(cv);
+ setAll(i=>!['body','glass'].includes(i));$('fail').remove();ask();
+}
+}
+</script>
+</body>
+</html>
