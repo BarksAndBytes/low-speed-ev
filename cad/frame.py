@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Concept frame, revision B. Inches. Needs numpy, opencv-python, matplotlib.
+"""Concept frame, revision C. Inches. Needs numpy, opencv-python, matplotlib.
 
 x = forward from the rear axle, y = left of centerline, z = up from the ground.
-Run from anywhere: writes frame-rev-b.stl, cut-list.csv and the images.
+Run from anywhere: writes frame-rev-c.stl, cut-list.csv and the images.
 NOT A FABRICATION DRAWING: no structural analysis has been done.
 """
 import csv
@@ -20,14 +20,15 @@ IMG = HERE.parent / "images"
 
 # ---------- main dimensions ----------
 WHEELBASE, TRACK = 75.0, 42.0
-TIRE_D, TIRE_W = 18.0, 8.0
+TIRE_D, TIRE_W = 20.0, 8.0
 SILL_Y = 23.5            # sill centerline, half width
 X_BACK, X_SEAT, X_MID, X_FIRE = 12.0, 32.0, 46.0, 62.0
 Z_FLOOR, Z_SEAT, Z_BELT = 7.0, 15.0, 40.0
 Y_NOSE, Y_TAIL = 10.0, 13.0
-# side arc apex points, nose to tail, and the bend radius at each inner one
-ARC = [(94, 9.5, 14.5), (64, 20, 27.5), (32, 17.5, 57), (4, 16.5, 59), (-25, 13, 36), (-28, 12, 23)]
-ARC_R = [24, 18, 26, 5]
+# corner points of the wedge, left side (x, y, z)
+NOSE, PROW = (94, 12, 17), (98, 0, 15.5)
+COWL, HEAD, ROOF = (62, 23, 29), (34, 17, 55.5), (6, 17, 57.5)
+HIP, TAIL_TOP, TAIL_LOW = (9, 24.5, 32), (-25, 17, 35), (-21, 13, 21)
 
 # stock: shape, size, wall
 STOCK = {"SQ2": ("square", 2.0, 0.083), "SQ15": ("square", 1.5, 0.083),
@@ -47,10 +48,10 @@ def both(name, stock, *pts, r=6.0):
         add(f"{name} {tag}", stock, *[(x, s * y, z) for x, y, z in pts], r=r)
 
 
-def on_arc(x):
-    """(x, y, z) on the left side arc centerline at station x."""
-    p = np.array(fillet([np.array(q, float) for q in ARC], ARC_R))[::-1]
-    return x, float(np.interp(x, p[:, 0], p[:, 1])), float(np.interp(x, p[:, 0], p[:, 2]))
+def between(a, b, x):
+    """Point on the line a-b at station x."""
+    t = (x - a[0]) / (b[0] - a[0])
+    return tuple(p + (q - p) * t for p, q in zip(a, b))
 
 
 def flip(p):
@@ -58,13 +59,12 @@ def flip(p):
 
 
 def build():
-    # signature line: one bent tube per side, nose to tail
-    both("Side arc", "RD15", *ARC, r=ARC_R)
     # floor
-    both("Main rail", "SQ2", (X_BACK, Y_NOSE, Z_FLOOR), (82, Y_NOSE, Z_FLOOR), (95.5, 9, 13.3), r=14)
-    both("Sill", "SQ2", (X_BACK, SILL_Y, Z_FLOOR), (50, SILL_Y, Z_FLOOR), (X_FIRE, 20, Z_FLOOR), r=20)
-    for n, x, y in (("rear", X_BACK, SILL_Y), ("seat", X_SEAT, SILL_Y), ("mid", X_MID, SILL_Y), ("front", X_FIRE, 20)):
-        add(f"Floor cross {n}", "SQ2", (x, -y, Z_FLOOR), (x, y, Z_FLOOR))
+    both("Main rail", "SQ2", (X_BACK, Y_NOSE, Z_FLOOR), (82, Y_NOSE, Z_FLOOR))
+    both("Nose kick", "SQ2", (82, Y_NOSE, Z_FLOOR), (94, 11, 12))
+    both("Sill", "SQ2", (X_BACK, SILL_Y, Z_FLOOR), (X_FIRE, SILL_Y, Z_FLOOR))
+    for n, x in (("rear", X_BACK), ("seat", X_SEAT), ("mid", X_MID), ("front", X_FIRE)):
+        add(f"Floor cross {n}", "SQ2", (x, -SILL_Y, Z_FLOOR), (x, SILL_Y, Z_FLOOR))
     # seat and battery box
     for n, x in (("rear", X_BACK), ("front", X_SEAT)):
         add(f"Seat cross {n}", "SQ2", (x, -SILL_Y, Z_SEAT), (x, SILL_Y, Z_SEAT))
@@ -72,34 +72,44 @@ def build():
     both("Seat post inner", "SQ15", (X_SEAT, Y_NOSE, Z_FLOOR), (X_SEAT, Y_NOSE, Z_SEAT))
     both("Seat rail inner", "SQ15", (X_BACK, Y_NOSE, Z_SEAT), (X_SEAT, Y_NOSE, Z_SEAT))
     both("Bulkhead post", "SQ2", (X_BACK, Y_TAIL, Z_FLOOR), (X_BACK, Y_TAIL, Z_SEAT))
-    # side bar: sweeps down from the dash to the hip
-    both("Side bar", "RD15", (62.8, 20, 21), (44, SILL_Y, 13), (X_BACK - .7, SILL_Y, 15), r=40)
-    # tail
-    both("Tail rail", "SQ2", (X_BACK, Y_TAIL, Z_SEAT), (-6, Y_TAIL, 17.5), (-27, 12, 23), r=24)
-    add("Tail cross mid", "SQ2", (-6, -Y_TAIL, 17.6), (-6, Y_TAIL, 17.6))
-    add("Tail end", "RD15", (-28, -12, 23), (-28, 12, 23))
-    # nose
-    both("Nose upper", "SQ15", (X_FIRE, Y_NOSE, 17), (80, Y_NOSE, 17), on_arc(91), r=20)
+    both("Side bar rear", "RD15", (11.2, SILL_Y, 15), (X_SEAT, SILL_Y, 15))
+    both("Side bar front", "RD15", (X_SEAT, SILL_Y, 15), (X_FIRE, 23.2, 19))
+    # nose wedge
+    both("Shoulder front", "RD15", COWL, NOSE)
+    both("Prow", "RD15", NOSE, PROW)
+    both("Nose end post", "SQ15", (94, 11, 12), NOSE)
+    add("Nose cross lower", "SQ15", (94, -11, 12), (94, 11, 12))
+    both("Nose upper", "SQ15", (X_FIRE, Y_NOSE, 17), (82, Y_NOSE, 17))
+    both("Nose upper tip", "SQ15", (82, Y_NOSE, 17), NOSE)
     for n, x in (("rear", 68.0), ("front", 82.0)):
         both(f"Nose post {n}", "SQ15", (x, Y_NOSE, Z_FLOOR), (x, Y_NOSE, 17))
-        both(f"Nose outrigger {n}", "SQ15", (x, Y_NOSE, 17), on_arc(x))
+        both(f"Nose outrigger {n}", "SQ15", (x, Y_NOSE, 17), between(COWL, NOSE, x))
     both("Nose diagonal", "SQ15", (68, Y_NOSE, Z_FLOOR), (82, Y_NOSE, 17))
     for n, z in (("lower", Z_FLOOR), ("upper", 17)):
         add(f"Shock cross {n}", "SQ15", (75, -Y_NOSE, z), (75, Y_NOSE, z))
-    add("Nose bow", "RD15", (94, -9.5, 14.5), (97.5, -8.3, 13), (97.5, 8.3, 13), (94, 9.5, 14.5), r=4)
-    both("Firewall post", "SQ15", (X_FIRE, Y_NOSE, Z_FLOOR), (X_FIRE, Y_NOSE, 17), r=6)
+    both("Firewall post", "SQ15", (X_FIRE, Y_NOSE, Z_FLOOR), (X_FIRE, Y_NOSE, 29))
     # cabin
-    dash, head, top, rear = on_arc(63), on_arc(34.5), on_arc(5), on_arc(-23.5)
-    both("Dash post", "RD15", (X_FIRE, 20, Z_FLOOR), dash)
-    add("Dash bar", "RD15", flip(dash), dash)
-    add("Windshield header", "RD15", flip(head), head)
-    hoop = [(X_BACK, SILL_Y, Z_FLOOR), (8.4, SILL_Y, 34), (5, 21, top[2])]
-    add("Main hoop", "RD15", *[flip(p) for p in hoop], *hoop[::-1], r=[30, 8, 8, 30])
-    b = 7.5
-    add("Shoulder belt bar", "RD15", (b, -22.6, Z_BELT), (b, 22.6, Z_BELT))
-    add("Hoop diagonal", "RD15", (11, SILL_Y, Z_SEAT), (b, -22.6, Z_BELT))
-    add("Roof diagonal", "RD15", flip(top), head)
-    add("Tail cross upper", "RD15", flip(rear), rear)
+    both("Dash post", "RD15", (X_FIRE, SILL_Y, Z_FLOOR), COWL)
+    add("Dash bar", "RD15", flip(COWL), COWL)
+    both("Windshield pillar", "RD15", COWL, HEAD)
+    add("Windshield header", "RD15", flip(HEAD), HEAD)
+    both("Roof rail", "RD15", HEAD, ROOF)
+    hoop = [(X_BACK, SILL_Y, Z_FLOOR), HIP, (6, 20.5, 57.5)]
+    add("Main hoop", "RD15", *[flip(p) for p in hoop], *hoop[::-1], r=[10, 5, 5, 10])
+    b = between(HIP, (6, 20.5, 57.5), 8.06)
+    add("Shoulder belt bar", "RD15", flip(b), b)
+    add("Hoop diagonal", "RD15", (11, SILL_Y, Z_SEAT), flip(b))
+    add("Roof diagonal", "RD15", flip(ROOF), HEAD)
+    # tail wedge
+    both("Tail rail", "SQ2", (X_BACK, Y_TAIL, Z_SEAT), TAIL_LOW)
+    both("Fastback", "RD15", ROOF, TAIL_TOP)
+    both("Shoulder rear", "RD15", HIP, TAIL_TOP)
+    both("Tail post", "RD15", TAIL_TOP, TAIL_LOW)
+    both("Tail brace", "RD15", TAIL_LOW, HIP)
+    for n, p in (("upper", TAIL_TOP), ("lower", TAIL_LOW)):
+        add(f"Tail cross {n}", "RD15", flip(p), p)
+    m = between((X_BACK, Y_TAIL, Z_SEAT), TAIL_LOW, -4)
+    add("Tail cross mid", "SQ2", flip(m), m)
 
 
 # ---------- geometry ----------
@@ -246,40 +256,66 @@ def seat(y):
     return [np.concatenate(k) for k in zip(*out)]
 
 
+def facet(*pts):
+    """Flat-shaded polygon, fanned from the first point."""
+    p = np.array(pts, float)
+    T = np.array([(p[0], p[i], p[i + 1]) for i in range(1, len(p) - 1)])
+    n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0])
+    n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+    return T, np.repeat(n[:, None], 3, 1)
+
+
 def body():
-    """Ghost skins for the look only: (mesh, color, alpha)."""
-    arc = np.array(fillet([np.array(q, float) for q in ARC], ARC_R))
-    k = np.r_[0, np.cumsum(np.linalg.norm(np.diff(arc, axis=0), axis=1))]
-    u = np.linspace(0, k[-1], 160)
-    A = np.stack([np.interp(u, k, arc[:, i]) for i in range(3)], 1)
-    v = np.linspace(-1, 1, 21)
+    """Flat-panel skins, for the look only: solid panels, then glass."""
+    paint, dark, accent = (.42, .50, .57), (.17, .19, .22), (.95, .45, .10)
+    lamp, stop, tint = (1.9, 1.9, 1.75), (1.5, .12, .10), (.16, .24, .30)
+    solid, glass = [], []
+    A = lambda c, *p: solid.append((*facet(*p), c))
+    A(paint, (34.5, 18.6, 57.2), (6, 19.6, 59.4), (6, -19.6, 59.4), (34.5, -18.6, 57.2))       # roof
+    A(paint, (63.5, 10, 33), (95, 5, 19.6), (95, -5, 19.6), (63.5, -10, 33))                   # hood center
+    A(dark, (62, 10, 33), (63.5, 10, 33), (63.5, -10, 33), (62, -10, 33))
+    glass.append((*facet((6, 19.6, 59.4), (-9, 19, 48.9), (-9, -19, 48.9), (6, -19.6, 59.4)), tint))
+    A(paint, (-9, 19, 48.9), (-26, 18.4, 37), (-26, -18.4, 37), (-9, -19, 48.9))
+    for k in range(3):                                                                          # rear slats
+        x, z = -11.5 - 4.4 * k, 47.4 - 3.08 * k
+        A(dark, (x, 14, z), (x - 2.4, 14, z - 1.68), (x - 2.4, -14, z - 1.68), (x, -14, z))
+    A(dark, (-26, 18.4, 37), (-22.2, 14.4, 19.6), (-22.2, -14.4, 19.6), (-26, -18.4, 37))      # tail
+    A(stop, (-26, 17, 34.6), (-25.6, 16.6, 32.8), (-25.6, -16.6, 32.8), (-26, -17, 34.6))
+    glass.append((*facet((62, 22.6, 31), (34.6, 18.2, 57.1), (34.6, -18.2, 57.1), (62, -22.6, 31)), tint))
+    for s in (1, -1):
+        def F(c, *p, s=s):
+            solid.append((*facet(*[(x, s * y, z) for x, y, z in p]), c))
 
-    def top(lo, hi, crown):
-        a = A[(A[:, 0] <= hi) & (A[:, 0] >= lo)]
-        return grid([[(p[0], (p[1] + .5) * w, p[2] + .8 + crown * (1 - w * w)) for w in v] for p in a])
-
-    def side(s, lo, hi, zlow, ylow):
-        a = A[(A[:, 0] <= hi) & (A[:, 0] >= lo)]
-        w = np.linspace(0, 1, 9)
-        return grid([[(p[0], s * ((p[1] + .8) * (1 - q) + (ylow(p[0]) + 1) * q), p[2] * (1 - q) + zlow(p[0]) * q) for q in w] for p in a])
-    red, glass = (.80, .10, .12), (.30, .48, .60)
-    P, G = .93, .38
-    out = [(top(62, 97, 1.4), red, P), (top(34, 62.6, 0), glass, G), (top(4, 34.6, 1.0), red, P),
-           (top(-23.5, 4.6, .8), glass, G), (top(-29, -23, .4), red, P)]
-    for s in (-1, 1):
-        out.append((side(s, 62, 94, lambda x: np.interp(x, [62, 82, 92], [7, 7, 12.6]), lambda x: np.interp(x, [62, 68, 94], [19, 10, 9.5])), red, P))
-        out.append((side(s, -29, 5, lambda x: np.interp(x, [-28, -6, 12], [23, 17.5, 15]), lambda x: Y_TAIL), red, P))
-        x = np.linspace(11, 62, 40)
-        zt = np.interp(x, [11, 32, 44, 62], [15.5, 14.5, 15, 21.5])
-        yt = np.interp(x, [11, 50, 62], [24.7, 24.7, 21.3])
-        out.append((grid([[(a, s * (b - .8 * q), c * (1 - q) + 6 * q) for q in np.linspace(0, 1, 7)] for a, b, c in zip(x, yt, zt)]), red, P))
-    for s in (-1, 1):
-        for x in (0, WHEELBASE):      # fenders
-            a = np.radians(np.linspace(8, 172, 40))
-            q = np.linspace(-1, 1, 11)
-            out.append((grid([[(x + (12.3 - 1.3 * w**4) * math.cos(t), s * (TRACK / 2 + .3 + 4.7 * w),
-                                TIRE_D / 2 + (13.2 - 1.3 * w**4) * math.sin(t)) for w in q] for t in a]), red, P))
-    return [((T, N, c), al) for (T, N), c, al in out]
+        def V(*p, s=s):
+            glass.append((*facet(*[(x, s * y, z) for x, y, z in p]), tint))
+        cowl, hip, tail = (62.5, 24.6, 30.4), (9, 26, 33.2), (-26, 18.4, 37)
+        nose, prow = (95.5, 13.2, 18.4), (99.6, 0, 16.8)
+        F(paint, cowl, (63.5, 10, 33), (95, 5, 19.6), nose)                                    # hood side
+        F(paint, nose, (95, 5, 19.6), (95, 0, 19.6), prow)
+        F(dark, nose, (95.5, 12.3, 11), (100, 0, 10), prow)                                    # chin
+        F(lamp, (96.35, 11.6, 17.2), (98.4, 5, 16.2), (98.45, 5, 14.6), (96.4, 11.6, 14.9))    # lamps
+        F(accent, (96.3, 12.2, 13.6), (98.5, 5, 13.2), (98.5, 5, 12.5), (96.3, 12.2, 12.9))    # turn signal
+        F(dark, cowl, nose, (95.5, 12.3, 11), (83, 12, 6), (63, 12, 6))                        # inner wheel well
+        F(dark, (62.6, 24.6, 30), (62.6, 24.8, 6), (62.6, 11, 6), (62.6, 11, 32))              # bulkheads
+        F(dark, (10.6, 25.6, 32), (10.6, 24.8, 6), (10.6, 12, 6), (10.6, 12, 20))
+        F(dark, (62.8, 26.4, 19), (62.8, 24.6, 30), (62.8, 20, 30), (62.8, 20, 6), (62.8, 24.8, 6))  # door returns
+        F(dark, (10.2, 27.2, 21), (10.2, 26, 33), (10.2, 21, 33), (10.2, 21, 6), (10.2, 24.8, 6))
+        # door: lower panel leans out to a crease, then back in to the shoulder
+        c0, c1 = (62, 26.4, 19), (10.5, 27.2, 21)
+        F(dark, (62, 24.8, 6), c0, c1, (12, 24.8, 6))
+        F(paint, c0, cowl, hip, c1)
+        V(cowl, (35, 18.4, 56.4), (9.5, 25.6, 33.6))
+        V((34, 18.6, 57), (8, 19.6, 59), (9.5, 25.6, 33.6))
+        F(paint, (6, 19.6, 59.4), hip, tail)                                                   # rear pillar
+        F(paint, hip, tail, (-22.2, 14.4, 20.8), (12, 26, 20.8))                               # rear quarter
+        for x, back in ((0, -1), (WHEELBASE, 1)):                                              # fenders
+            prof = [(12.6, 9), (11.8, 17), (5.5, 22.8), (-6.5, 22.8), (-12.2, 17), (-13, 7.5)]
+            pr = [(x + back * a, z) for a, z in prof]
+            for (xa, za), (xb, zb) in zip(pr, pr[1:]):
+                F(paint, (xa, 16, za + .6), (xb, 16, zb + .6), (xb, 24.6, zb), (xa, 24.6, za))
+                lo = lambda X, Z: (x + (X - x) * .90, 26.8, 10 + (Z - 10) * .84)
+                F(paint, (xa, 24.6, za), (xb, 24.6, zb), lo(xb, zb), lo(xa, za))
+    return solid, glass
 
 
 # ---------- renderer ----------
@@ -353,11 +389,11 @@ def render(meshes, eye, target, fname, ghosts=(), w=1800, h=1100, fov=23, ss=2):
         img = np.where((z2 < zb)[..., None], img * (1 - alpha) + layer * alpha, img)
     out = cv2.resize(np.clip(img, 0, 1), (w, h), interpolation=cv2.INTER_AREA)
     out = (out[..., ::-1] * 255).astype(np.uint8).copy()
-    title = "Low-speed EV, body idea on frame rev B" if ghosts else "Low-speed EV frame, concept rev B"
+    title = "Low-speed EV, body idea on frame rev C" if ghosts else "Low-speed EV frame, concept rev C"
     font = cv2.FONT_HERSHEY_SIMPLEX
     cv2.putText(out, title, (50, 70), font, 1.25, (40, 40, 40), 2, cv2.LINE_AA)
     cv2.putText(out, "Not structurally analyzed. Do not fabricate from this image.", (50, 112), font, .75, (60, 60, 60), 1, cv2.LINE_AA)
-    for i, k in enumerate(("SQ2", "SQ15", "RD15")):
+    for i, k in enumerate(() if ghosts else ("SQ2", "SQ15", "RD15")):
         y = h - 130 + i * 38
         cv2.rectangle(out, (50, y - 20), (78, y + 4), tuple(int(v * 255) for v in COLOR[k][::-1]), -1)
         cv2.putText(out, NAMES[k] + ", inches", (92, y), font, .75, (50, 50, 50), 1, cv2.LINE_AA)
@@ -399,8 +435,8 @@ def three_view(paths):
         ax.set_title(t, fontsize=13)
         ax.axis("off")
     axs[1, 1].axis("off")
-    axs[1, 1].text(0, .85, "Low-speed EV frame, concept rev B\n\nInches. Long dimensions to tube centerlines\nunless noted.\n"
-                   "Gray = tires (18 x 8).\n\nNo structural analysis has been done.\nNot a fabrication drawing.", fontsize=12.5, va="top")
+    axs[1, 1].text(0, .85, "Low-speed EV frame, concept rev C\n\nInches. Long dimensions to tube centerlines\nunless noted.\n"
+                   "Gray = tires (20 x 8).\n\nNo structural analysis has been done.\nNot a fabrication drawing.", fontsize=12.5, va="top")
     fig.tight_layout()
     fig.savefig(IMG / "frame-dimensions.png", dpi=110, facecolor="white")
 
@@ -433,22 +469,25 @@ def main():
     nf /= np.linalg.norm(nf, axis=1, keepdims=True) + 1e-12
     rec = np.zeros(len(frame), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
     rec["n"], rec["v"] = nf, frame
-    with open(HERE / "frame-rev-b.stl", "wb") as fh:
-        fh.write(b"low-speed-ev frame rev B, inches".ljust(80) + np.uint32(len(frame)).tobytes() + rec.tobytes())
+    with open(HERE / "frame-rev-c.stl", "wb") as fh:
+        fh.write(b"low-speed-ev frame rev C, inches".ljust(80) + np.uint32(len(frame)).tobytes() + rec.tobytes())
     # reference shapes, not in the STL
     ref = []
     R, HW = TIRE_D / 2, TIRE_W / 2
     for x in (0, WHEELBASE):
         for s in (-1, 1):
             c = (x, s * TRACK / 2, R)
-            ref.append((*lathe(c, [(5.1, -HW), (R - .9, -HW), (R, -HW + 1), (R, HW - 1), (R - .9, HW), (5.1, HW)]), (.17, .17, .18)))
-            ref.append((*lathe(c, [(0, -2.4), (5.1, -3.2), (5.1, 3.2), (0, 2.4)]), (.72, .73, .75)))
+            ref.append((*lathe(c, [(5.1, -HW), (R - .9, -HW), (R, -HW + 1), (R, HW - 1), (R - .9, HW), (5.1, HW)]), (.15, .15, .16)))
+            ref.append((*lathe(c, [(0, -2.4), (5.1, -3.2), (5.1, 3.2), (0, 2.4)]), (.40, .42, .45)))
     ref.append((*box((14.5, -20, 8.2), (30.5, 20, 13.8)), (.55, .72, .22)))
     for y in (-11.3, 11.3):
         ref.append((*seat(y), (.20, .20, .23)))
     render(meshes + ref, (225, 170, 72), (36, 0, 24), "frame-render.png")
     render(meshes + ref, (-155, 180, 80), (33, 0, 24), "frame-render-rear.png")
-    render(meshes + ref, (225, 170, 72), (36, 0, 24), "body-concept.png", ghosts=body())
+    solid, glass = body()
+    glass = [(m, .72) for m in glass]
+    render(meshes + ref + solid, (225, 170, 72), (36, 0, 24), "body-concept.png", ghosts=glass)
+    render(meshes + ref + solid, (-155, 180, 80), (33, 0, 24), "body-concept-rear.png", ghosts=glass)
     three_view(paths)
     for k, (L, lb) in tot.items():
         print(f"{NAMES[k]:30s} {L/12:6.1f} ft {lb:6.1f} lb")
