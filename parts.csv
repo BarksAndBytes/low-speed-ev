@@ -24,10 +24,11 @@ Wheels and tires,Four 10 in wheels with 205/65-10 DOT tires,buy,400,615,listing,
 Motor and controller,"36 V series speed motor, 19 spline",buy,700,740,listing,https://ddmotorsystems.com/EZGO.php,8.6 hp peak
 Motor and controller,"400 A series controller, 12-48 V",buy,665,720,listing,https://alltraxinc.com/product/sr48400/,"Has no regen, which suits Ryobi packs"
 Motor and controller,Forward/reverse switch or contactors,buy,40,120,estimate,,
-Battery,Eight Ryobi 40V 12Ah packs,buy,2872,2872,listing,https://www.ryobitools.com/products/46396040428,$359 each; subtract any owned
+Battery,Eight Ryobi 40V 12Ah packs,buy,2872,2872,listing,https://www.ryobitools.com/products/46396040428,$359 each genuine; subtract any owned
 Battery,"Eight pack adapters, 12 AWG",buy,88,112,listing,https://www.ebay.com/itm/261139620298,
 Battery,Eight ideal-diode modules and fuses,buy,80,200,estimate,,"60 V, 30 A or more each"
-Battery,"Tunnel steel, vent, latches, seals",build,40,90,estimate,,
+Battery,"Rear bay box: 16 ga steel, vent, seals",build,40,90,estimate,,
+Battery,"Hatch hinge, gas strut, keyed latch",buy,25,60,estimate,,Lock against theft
 Battery,Second charger,buy,0,150,estimate,,
 36 V power,"Main contactor, 200 A",buy,33,95,listing,https://www.ebay.com/itm/110705993957,
 36 V power,"36 to 12 V converter, 30 A",buy,45,68,listing,https://www.ebay.com/itm/256164904902,

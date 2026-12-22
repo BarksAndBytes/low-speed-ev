@@ -79,3 +79,7 @@ Tail brace R,1.5 OD x 0.095 round (DOM),34.14,0,4.1
 Tail cross upper,1.5 OD x 0.095 round (DOM),34.00,0,4.0
 Tail cross lower,1.5 OD x 0.095 round (DOM),26.00,0,3.1
 Tail cross mid,2 x 2 x 0.083 square,26.00,0,4.7
+Bay post L,1.5 x 1.5 x 0.083 square,1.54,0,0.2
+Bay post R,1.5 x 1.5 x 0.083 square,1.54,0,0.2
+Bay cross front,2 x 2 x 0.083 square,26.00,0,4.7
+Bay cross rear,2 x 2 x 0.083 square,26.00,0,4.7

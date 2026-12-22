@@ -145,8 +145,8 @@ def cases(m, W=None):
     y = F.Y_NOSE
     W = W or [(400, [(F.X_SEAT, s * F.SILL_Y, 6) for s in (1, -1)] + [(F.X_SEAT, s * y, 6) for s in (1, -1)]
                + [(F.X_BACK, s * y, 6) for s in (1, -1)]),
-              (75, [(F.X_MID, 4.2, 6), (F.X_MID, -4.2, 6)]),
-              (120, [F.TAIL_LOW, F.flip(F.TAIL_LOW)]),
+              (35, [(F.X_MID, 4.2, 6), (F.X_MID, -4.2, 6)]),
+              (110, [(-5, s * F.Y_TAIL, 19.3) for s in (1, -1)] + [(-15, s * F.Y_TAIL, 19.2) for s in (1, -1)]), (30, [F.TAIL_LOW, F.flip(F.TAIL_LOW)]),
               (290, [tuple(p) for p in m.n]),
               (215, [F.COWL, F.flip(F.COWL), F.HIP, F.flip(F.HIP), F.NOSE, F.flip(F.NOSE)])]
     grav = [(m.at(p), w / len(ps)) for w, ps in W for p in ps]

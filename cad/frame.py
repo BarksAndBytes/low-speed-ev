@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Concept frame, revision E. Inches. Needs numpy, opencv-python, matplotlib.
+"""Concept frame, revision F. Inches. Needs numpy, opencv-python, matplotlib.
 
 x = forward from the rear axle, y = left of centerline, z = up from the ground.
-Run from anywhere: writes frame-rev-e.stl, cut-list.csv and the images.
+Run from anywhere: writes frame-rev-f.stl, cut-list.csv and the images.
 NOT A FABRICATION DRAWING. See structure.py for screening checks only.
 """
 import csv
@@ -116,6 +116,11 @@ def build():
         add(f"Tail cross {n}", "RD15", flip(p), p)
     m = between((X_BACK, Y_TAIL, Z_DECK), TAIL_LOW, -5)
     add("Tail cross mid", "SQ2", flip(m), m)
+    # rear battery bay: box sits on these two crosses
+    both("Bay post", "SQ15", m, (m[0], m[1], 19.3))
+    add("Bay cross front", "SQ2", (m[0], -Y_TAIL, 19.3), (m[0], Y_TAIL, 19.3))
+    r = between((X_BACK, Y_TAIL, Z_DECK), TAIL_LOW, -15)
+    add("Bay cross rear", "SQ2", flip(r), r)
 
 
 # ---------- geometry ----------
@@ -288,7 +293,10 @@ def body():
         x = -9.5 - 4.6 * k
         A(dark, (x, 14, zr(x) + .2), (x - 2.5, 14, zr(x - 2.5) + .2), (x - 2.5, -14, zr(x - 2.5) + .2), (x, -14, zr(x) + .2))
     A(dark, (-25, 18.4, 33.6), (-21, 14.4, 18.6), (-21, -14.4, 18.6), (-25, -18.4, 33.6))     # tail
-    A(stop, (-24.8, 17.4, 31.4), (-24.3, 17, 29.6), (-24.3, -17, 29.6), (-24.8, -17.4, 31.4))
+    A(stop, (-25, 18.2, 33.4), (-24.9, 18.1, 32.3), (-24.9, -18.1, 32.3), (-25, -18.2, 33.4))
+    zx = lambda z: -21 - 4 * (z - 18.6) / 15 - .12                                              # battery hatch
+    A(paint, (zx(31.6), 11, 31.6), (zx(21.2), 11, 21.2), (zx(21.2), -11, 21.2), (zx(31.6), -11, 31.6))
+    A(accent, (zx(22.7), 3, 22.7), (zx(22), 3, 22), (zx(22), -3, 22), (zx(22.7), -3, 22.7))
     glass.append((*facet((67, 22.6, 31.1), (39.6, 18.2, 47), (39.6, -18.2, 47), (67, -22.6, 31.1)), tint))
     for s in (1, -1):
         def F(c, *p, s=s):
@@ -402,7 +410,7 @@ def render(meshes, eye, target, fname, ghosts=(), w=1800, h=1100, fov=23, ss=2, 
         img = np.where((z2 < zb)[..., None], img * (1 - alpha) + layer * alpha, img)
     out = cv2.resize(np.clip(img, 0, 1), (w, h), interpolation=cv2.INTER_AREA)
     out = (out[..., ::-1] * 255).astype(np.uint8).copy()
-    title = title or ("Low-speed EV, body idea on frame rev E" if ghosts else "Low-speed EV frame, concept rev E")
+    title = title or ("Low-speed EV, body idea on frame rev F" if ghosts else "Low-speed EV frame, concept rev F")
     font = cv2.FONT_HERSHEY_SIMPLEX
     cv2.putText(out, title, (50, 70), font, 1.25, (40, 40, 40), 2, cv2.LINE_AA)
     cv2.putText(out, "Concept only. Do not fabricate from this image.", (50, 112), font, .75, (60, 60, 60), 1, cv2.LINE_AA)
@@ -456,7 +464,7 @@ def three_view(paths):
         ax.set_title(t, fontsize=13)
         ax.axis("off")
     axs[1, 1].axis("off")
-    axs[1, 1].text(0, .85, "Low-speed EV frame, concept rev E\n\nInches. Long dimensions to tube centerlines\nunless noted.\n"
+    axs[1, 1].text(0, .85, "Low-speed EV frame, concept rev F\n\nInches. Long dimensions to tube centerlines\nunless noted.\n"
                    "Gray = tires (20.5 x 8).\n\nNot a fabrication drawing.", fontsize=12.5, va="top")
     fig.tight_layout()
     fig.savefig(IMG / "frame-dimensions.png", dpi=110, facecolor="white")
@@ -490,8 +498,8 @@ def main():
     nf /= np.linalg.norm(nf, axis=1, keepdims=True) + 1e-12
     rec = np.zeros(len(frame), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
     rec["n"], rec["v"] = nf, frame
-    with open(HERE / "frame-rev-e.stl", "wb") as fh:
-        fh.write(b"low-speed-ev frame rev E, inches".ljust(80) + np.uint32(len(frame)).tobytes() + rec.tobytes())
+    with open(HERE / "frame-rev-f.stl", "wb") as fh:
+        fh.write(b"low-speed-ev frame rev F, inches".ljust(80) + np.uint32(len(frame)).tobytes() + rec.tobytes())
     # reference shapes, not in the STL
     ref = []
     R, HW = TIRE_D / 2, TIRE_W / 2
@@ -500,7 +508,7 @@ def main():
             c = (x, s * TRACK / 2, R)
             ref.append((*lathe(c, [(5.1, -HW), (R - .9, -HW), (R, -HW + 1), (R, HW - 1), (R - .9, HW), (5.1, HW)]), (.15, .15, .16)))
             ref.append((*lathe(c, [(0, -2.4), (5.1, -3.2), (5.1, 3.2), (0, 2.4)]), (.40, .42, .45)))
-    ref.append((*box((29, -3.2, 7.2), (62, 3.2, 18.2)), (.55, .72, .22)))
+    ref.append((*box((-15, -11.6, 20.9), (-4.5, 11.6, 31.6)), (.55, .72, .22)))
     for y in (-13, 13):
         ref.append((*seat(y), (.20, .20, .23)))
     render(meshes + ref, (232, 172, 62), (39, 0, 19), "frame-render.png")

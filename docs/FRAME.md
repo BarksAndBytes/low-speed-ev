@@ -1,4 +1,4 @@
-# Frame, concept revision E
+# Frame, concept revision F
 
 An original faceted wedge: flat panels, hard creases and a low nose.
 
@@ -29,21 +29,21 @@ Total is about 310 lb before brackets and welds. Lengths are in [cut-list.csv](.
 - **Doors:** drawn as panels only. There is no door frame, hinge or latch yet.
 - **Tires:** drawn 20.5 in tall x 8 in wide.
 - **Seats:** mounted to the floor and reclined about 29 degrees, with legs stretched forward.
-- **Battery box:** a center tunnel between the seats, drawn 33 x 6.4 x 11 in. Eight Ryobi packs should fit as two layers of four, end to end, but dock size is not confirmed. See the enclosure rule in [BATTERY.md](BATTERY.md).
+- **Battery bay:** a steel box behind the seats, above and behind the rear axle, drawn 10.5 x 23.2 x 10.6 in. It holds eight packs as two shelves of four, side by side, each sliding rearward off its dock. You reach it through a top-hinged, lockable hatch in the tail panel. It sits on two square tubes across the tail rails (*Bay cross front* on short posts, *Bay cross rear*), about 9 in ahead of the tail panel. The center tunnel now holds the controller, contactors, converter and 12 V battery. See [BATTERY.md](BATTERY.md).
 - **Belts:** shoulder belts anchor to the bar behind the seats and lap belts to the floor structure. Each shoulder anchor is braced to the deck and tail.
 - **Headlamps:** in pods over the front wheels, because New Hampshire requires them at least 24 in up.
 
 ## Revisions
 
-| | A | B | C | D | E |
-|---|---|---|---|---|---|
-| Style | Upright | Curved | Faceted wedge | Lower wedge | D with subsystems fitted |
-| Height | 62 in | 59 in | 58 in | 48 in | 48 in |
-| Length | 108 in | 127 in | 124 in | 128 in | 131 in |
-| Wheelbase | 75 in | 75 in | 75 in | 80 in | 83 in |
-| Ground clearance | 6 in | 6 in | 6 in | 5 in | 5 in |
-| Tubing weight | 265 lb | 265 lb | 295 lb | 290 lb | 310 lb |
-| Bent members | 3 | 14 | 1 | 1 | 1 |
+| | A | B | C | D | E | F |
+|---|---|---|---|---|---|---|
+| Style | Upright | Curved | Faceted wedge | Lower wedge | D with subsystems fitted | E with rear battery bay |
+| Height | 62 in | 59 in | 58 in | 48 in | 48 in | 48 in |
+| Length | 108 in | 127 in | 124 in | 128 in | 131 in | 131 in |
+| Wheelbase | 75 in | 75 in | 75 in | 80 in | 83 in | 83 in |
+| Ground clearance | 6 in | 6 in | 6 in | 5 in | 5 in | 5 in |
+| Tubing weight | 265 lb | 265 lb | 295 lb | 290 lb | 310 lb | 318 lb |
+| Bent members | 3 | 14 | 1 | 1 | 1 | 1 |
 
 Revisions A to D are in the git history.
 

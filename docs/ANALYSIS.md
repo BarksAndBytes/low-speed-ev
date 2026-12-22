@@ -8,12 +8,12 @@ First-order numbers from the scripts in [cad/](../cad/). They find problems earl
 
 | | Driver only | Two people |
 |---|---|---|
-| Total | 1,254 lb | 1,424 lb |
-| Front / rear axle | 505 / 749 lb | 552 / 872 lb |
-| Center of gravity height | 17.8 in | 18.1 in |
-| Track / (2 x height) | 1.18 | 1.16 |
+| Total | 1,289 lb | 1,459 lb |
+| Front / rear axle | 472 / 817 lb | 519 / 940 lb |
+| Center of gravity height | 18.2 in | 18.5 in |
+| Track / (2 x height) | 1.15 | 1.14 |
 
-Riders are 170 lb, cargo 30 lb. Empty weight is about 1,054 lb, more than the earlier 905 lb guess. **Use 1,600 lb as the design rating**, replacing 1,500. The stability ratio is close to that of a typical SUV, so corner gently.
+Riders are 170 lb, cargo 30 lb. Empty weight is about 1,089 lb, more than the earlier 905 lb guess. Moving the battery to the rear bay (revision F) put about 64% of the weight on the rear axle and raised the center of gravity 0.4 in. **Use 1,600 lb as the design rating**, replacing 1,500. The stability ratio is close to that of a typical SUV, so corner gently.
 
 ## Frame
 
@@ -41,14 +41,14 @@ At 140 A from eight packs. The motor curve is a guess until the maker's data is 
 | Flat | 24 mph | 24 mph |
 | 3% | 24 mph | 22 mph |
 | 5% | 19 mph | 17 mph |
-| 10% | 12 mph | 11 mph |
+| 10% | 11.5 mph | 10.3 mph |
 
-0-20 mph takes about 9 s alone and 10.5 s with two.
+0-20 mph takes about 9.3 s alone and 10.8 s with two.
 
 | 10-mile day | Energy | Range on 2.8 kWh usable |
 |---|---|---|
 | Mild, driver only | 1.2 kWh | 22 miles |
-| Mild, two people | 1.3 kWh | 21 miles |
+| Mild, two people | 1.4 kWh | 20 miles |
 | Heater on, driver only | 1.7 kWh | 16 miles |
 
 Real cold will cut battery capacity, which this does not include. Expect real figures to differ by 25% or more.
@@ -56,8 +56,8 @@ Real cold will cut battery capacity, which this does not include. Expect real fi
 ## Brakes
 
 - Stop from 25 mph: about 57 ft at 0.7 g, including 0.75 s reaction time.
-- Front brakes need about 54% of the work at that rate, near 640 psi and 52 lb at the pedal, before adding the rear circuit.
-- With one circuit failed: about 80 ft, at the tires' limit.
+- Front brakes need about 51% of the work at that rate, near 620 psi and 50 lb at the pedal, before adding the rear circuit. The heavier rear means the rear brakes can do more than before, so set the balance with a proportioning valve on test.
+- With one circuit failed: about 75 ft on rear brakes only, 88 ft on front only.
 
 Caliper and master cylinder sizes are assumed. Recalculate with the real parts.
 

@@ -1,7 +1,7 @@
 {
   "two_up": {
     "groups": {
-      "frame": 353.4,
+      "frame": 363.2,
       "fsusp": 40.6,
       "steer": 19.4,
       "brake": 45.3,
@@ -11,31 +11,31 @@
       "aux": 33.8,
       "ctrl": 10.1,
       "heat": 9.5,
-      "motor": 72,
-      "batt": 60.0,
+      "motor": 75,
+      "batt": 81.0,
       "power": 12.5,
       "alert": 2.6,
       "glass": 69,
-      "body": 92.6
+      "body": 93.8
     },
-    "empty_lb": 1054,
+    "empty_lb": 1089,
     "empty_cg": [
-      36.0,
+      32.9,
       -0.3,
-      17.1
+      17.7
     ],
-    "loaded_lb": 1424,
+    "loaded_lb": 1459,
     "loaded_cg": [
-      32.2,
+      29.5,
       -0.2,
-      18.1
+      18.5
     ],
-    "front_axle_lb": 552,
-    "rear_axle_lb": 872
+    "front_axle_lb": 519,
+    "rear_axle_lb": 940
   },
   "driver_only": {
     "groups": {
-      "frame": 353.4,
+      "frame": 363.2,
       "fsusp": 40.6,
       "steer": 19.4,
       "brake": 45.3,
@@ -45,27 +45,27 @@
       "aux": 33.8,
       "ctrl": 10.1,
       "heat": 9.5,
-      "motor": 72,
-      "batt": 60.0,
+      "motor": 75,
+      "batt": 81.0,
       "power": 12.5,
       "alert": 2.6,
       "glass": 69,
-      "body": 92.6
+      "body": 93.8
     },
-    "empty_lb": 1054,
+    "empty_lb": 1089,
     "empty_cg": [
-      36.0,
+      32.9,
       -0.3,
-      17.1
+      17.7
     ],
-    "loaded_lb": 1254,
+    "loaded_lb": 1289,
     "loaded_cg": [
-      33.4,
+      30.4,
       1.5,
-      17.8
+      18.2
     ],
-    "front_axle_lb": 505,
-    "rear_axle_lb": 749
+    "front_axle_lb": 472,
+    "rear_axle_lb": 817
   },
-  "body_area_ft2": 102.0
+  "body_area_ft2": 103.5
 }

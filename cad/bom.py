@@ -66,13 +66,14 @@ D = {
   ("36 V series speed motor, 19 spline", "B", 700, 740, "https://ddmotorsystems.com/EZGO.php", "8.6 hp peak"),
   ("400 A series controller, 12-48 V", "B", 665, 720, "https://alltraxinc.com/product/sr48400/", "Has no regen, which suits Ryobi packs"),
   ("Forward/reverse switch or contactors", "B", 40, 120, "", "")]),
- "batt": ("Stores the energy.", "2.8 kWh usable, 140 A, removable for indoor charging.",
-  "Buy packs only after the bench test. Build the sealed steel tunnel.",
-  "Off-label use. No room is left for thick docks. See BATTERY.md.", [
-  ("Eight Ryobi 40V 12Ah packs", "B", 2872, 2872, "https://www.ryobitools.com/products/46396040428", "$359 each; subtract any owned"),
+ "batt": ("Stores the energy.", "2.8 kWh usable, 140 A, removable from the rear for charging.",
+  "Use owned knock-off packs that pass the bench test; buy more only to fill the bay. Build the rear bay box.",
+  "Off-label use, and knock-off packs have unknown protection. See BATTERY.md.", [
+  ("Eight Ryobi 40V 12Ah packs", "B", 2872, 2872, "https://www.ryobitools.com/products/46396040428", "$359 each genuine; subtract any owned"),
   ("Eight pack adapters, 12 AWG", "B", 88, 112, "https://www.ebay.com/itm/261139620298", ""),
   ("Eight ideal-diode modules and fuses", "B", 80, 200, "", "60 V, 30 A or more each"),
-  ("Tunnel steel, vent, latches, seals", "M", 40, 90, "", ""),
+  ("Rear bay box: 16 ga steel, vent, seals", "M", 40, 90, "", ""),
+  ("Hatch hinge, gas strut, keyed latch", "B", 25, 60, "", "Lock against theft"),
   ("Second charger", "B", 0, 150, "", "")]),
  "power": ("Carries and cuts off the 36 V supply.", "Main fuse within inches of the battery; disconnect in the driver's reach.",
   "Buy. Assemble on one insulated panel.", "Use 2 AWG or thicker. Rate everything for at least 60 V DC.", [

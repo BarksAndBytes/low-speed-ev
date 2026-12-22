@@ -27,7 +27,7 @@
   },
   "two_up": {
     "groups": {
-      "frame": 353.4,
+      "frame": 363.2,
       "fsusp": 40.6,
       "steer": 19.4,
       "brake": 45.3,
@@ -37,31 +37,31 @@
       "aux": 33.8,
       "ctrl": 10.1,
       "heat": 9.5,
-      "motor": 72,
-      "batt": 60.0,
+      "motor": 75,
+      "batt": 81.0,
       "power": 12.5,
       "alert": 2.6,
       "glass": 69,
-      "body": 92.6
+      "body": 93.8
     },
-    "empty_lb": 1054,
+    "empty_lb": 1089,
     "empty_cg": [
-      36.0,
+      32.9,
       -0.3,
-      17.1
+      17.7
     ],
-    "loaded_lb": 1424,
+    "loaded_lb": 1459,
     "loaded_cg": [
-      32.2,
+      29.5,
       -0.2,
-      18.1
+      18.5
     ],
-    "front_axle_lb": 552,
-    "rear_axle_lb": 872
+    "front_axle_lb": 519,
+    "rear_axle_lb": 940
   },
   "driver_only": {
     "groups": {
-      "frame": 353.4,
+      "frame": 363.2,
       "fsusp": 40.6,
       "steer": 19.4,
       "brake": 45.3,
@@ -71,40 +71,40 @@
       "aux": 33.8,
       "ctrl": 10.1,
       "heat": 9.5,
-      "motor": 72,
-      "batt": 60.0,
+      "motor": 75,
+      "batt": 81.0,
       "power": 12.5,
       "alert": 2.6,
       "glass": 69,
-      "body": 92.6
+      "body": 93.8
     },
-    "empty_lb": 1054,
+    "empty_lb": 1089,
     "empty_cg": [
-      36.0,
+      32.9,
       -0.3,
-      17.1
+      17.7
     ],
-    "loaded_lb": 1254,
+    "loaded_lb": 1289,
     "loaded_cg": [
-      33.4,
+      30.4,
       1.5,
-      17.8
+      18.2
     ],
-    "front_axle_lb": 505,
-    "rear_axle_lb": 749
+    "front_axle_lb": 472,
+    "rear_axle_lb": 817
   },
   "stability": {
     "two_up": {
-      "track_over_2h": 1.16
+      "track_over_2h": 1.14
     },
     "driver_only": {
-      "track_over_2h": 1.18
+      "track_over_2h": 1.15
     }
   },
   "speed_rpm_at_24mph": 5047,
   "accel_0_20_s": {
-    "driver": 9.0,
-    "two_up": 10.5
+    "driver": 9.3,
+    "two_up": 10.8
   },
   "hill_mph": {
     "0%": {
@@ -112,44 +112,44 @@
       "two_up": 24.0
     },
     "3%": {
-      "driver": 23.8,
-      "two_up": 22.1
+      "driver": 23.4,
+      "two_up": 21.8
     },
     "5%": {
-      "driver": 19.0,
-      "two_up": 17.2
+      "driver": 18.6,
+      "two_up": 16.9
     },
     "8%": {
-      "driver": 14.1,
-      "two_up": 12.5
+      "driver": 13.7,
+      "two_up": 12.2
     },
     "10%": {
-      "driver": 11.9,
-      "two_up": 10.6
+      "driver": 11.5,
+      "two_up": 10.3
     },
     "12%": {
-      "driver": 10.3,
-      "two_up": 9.1
+      "driver": 10.0,
+      "two_up": 8.9
     }
   },
   "energy": {
     "usable_kwh": 2.76,
     "trips": {
       "mild, driver only": {
-        "wh_per_mile": 124,
-        "round_trip_kwh": 1.24,
+        "wh_per_mile": 126,
+        "round_trip_kwh": 1.26,
         "minutes_each_way": 14,
         "range_miles": 22
       },
       "mild, two people": {
-        "wh_per_mile": 134,
-        "round_trip_kwh": 1.34,
+        "wh_per_mile": 136,
+        "round_trip_kwh": 1.36,
         "minutes_each_way": 14,
-        "range_miles": 21
+        "range_miles": 20
       },
       "winter heat on, driver only": {
-        "wh_per_mile": 171,
-        "round_trip_kwh": 1.71,
+        "wh_per_mile": 173,
+        "round_trip_kwh": 1.73,
         "minutes_each_way": 14,
         "range_miles": 16
       }
@@ -157,19 +157,19 @@
   },
   "brakes": {
     "front_share_pct": {
-      "0.3": 45,
-      "0.5": 50,
-      "0.7": 54,
-      "0.8": 56
+      "0.3": 42,
+      "0.5": 47,
+      "0.7": 51,
+      "0.8": 53
     },
-    "front_psi_at_0_7g": 643,
-    "front_pedal_lb": 52,
+    "front_psi_at_0_7g": 624,
+    "front_pedal_lb": 50,
     "stop_ft_from_25": {
       "0.5": 69,
       "0.7": 57
     },
-    "front_only_stop_ft": 83,
-    "rear_only_stop_ft": 78
+    "front_only_stop_ft": 88,
+    "rear_only_stop_ft": 75
   },
   "steering": {
     "table": [
@@ -248,11 +248,11 @@
   "suspension": {
     "shock_eye_to_eye_in": 13.6,
     "motion_ratio": 0.62,
-    "front_corner_sprung_lb": 225,
-    "wheel_rate_lb_in": 66,
-    "spring_rate_lb_in": 180.0,
+    "front_corner_sprung_lb": 208,
+    "wheel_rate_lb_in": 62,
+    "spring_rate_lb_in": 160.0,
     "sag_in": 3.4,
-    "kart_shock_110_sag_in": 5.4,
+    "kart_shock_110_sag_in": 5.0,
     "track_change": [
       [
         -1.75,
@@ -377,8 +377,8 @@
         -0.7
       ]
     ],
-    "rear_leaf_rate_lb_in": 106,
-    "lower_joint_lb_at_3g": 1076
+    "rear_leaf_rate_lb_in": 118,
+    "lower_joint_lb_at_3g": 997
   },
   "electrical": {
     "load_w": {

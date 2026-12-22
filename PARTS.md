@@ -4,9 +4,9 @@ Part-by-part prices are in [SUBSYSTEMS.md](docs/SUBSYSTEMS.md) and [parts.csv](p
 
 | Plan | Total |
 |---|---|
-| New parts, eight new Ryobi packs | about $9,100-12,650 |
+| New parts, eight new Ryobi packs | about $9,100-12,700 |
 | Same car, 48 V 100 Ah LiFePO4 battery instead | about $6,800-10,100 |
-| Each Ryobi 12Ah pack already owned | saves $359 |
+| Each pack already owned that passes the bench test | saves $359 |
 
 > Hold major purchases until the DMV answers the questions in [LEGAL.md](docs/LEGAL.md).
 > Keep a bill of sale for every major part.

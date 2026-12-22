@@ -31,7 +31,7 @@ def main():
     print("Contacts between subsystems, at rest:")
     for i in range(len(P)):
         for j in range(i + 1, len(P)):
-            soft = ("Wiring", "Main cable", "Rear and side windows", "Tail, brake", "Defrost", "Shock tower", "Side reflector", "Front signal", "3-point", "Shackle", "Mirror", "Docks", "Laminated", "Door frames")
+            soft = ("Wiring", "Main cable", "Rear and side windows", "Tail, brake", "Defrost", "Shock tower", "Side reflector", "Front signal", "3-point", "Shackle", "Mirror", "Docks", "Laminated", "Door frames", "Bay box", "Dock", "Motor cables")
             if any(P[k][1].startswith(soft) for k in (i, j)):
                 continue
             if P[i][0] == P[j][0] or (P[i][0], P[j][0]) in ok:
@@ -55,7 +55,7 @@ def main():
     for nm in names:
         p = next(p for g, n, p in P if n.startswith(nm))
         for up in (0, 2, 3):
-            best = min((t.query(p + (0, 0, up))[0].min(), n) for (g, n, _), t in zip(P, trees) if g in ("frame", "power", "seat", "motor", "aux") and not n.startswith("36 V series"))
+            best = min((t.query(p + (0, 0, up))[0].min(), n) for (g, n, _), t in zip(P, trees) if g in ("frame", "power", "seat", "motor", "aux") and not n.startswith(("36 V series", "Motor cables")))
             print(f"  {nm}, axle {up:+d} in: {best[0]:.1f} in to {best[1]}")
 
 

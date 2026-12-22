@@ -16,7 +16,7 @@ A scratch-built, two-seat electric commuter for 30 mph roads, aimed at New Hamps
 | Daily use | About 10 miles |
 | Wheelbase / track | 83 in / 42 in |
 | Frame | 131 in long, 50 in wide over the tires, 48 in tall, about 310 lb |
-| Weight | About 1,055 lb empty, 1,425 lb with two people; design for 1,600 lb |
+| Weight | About 1,090 lb empty, 1,460 lb with two people; design for 1,600 lb |
 | Center of gravity | About 18 in, loaded |
 | Ground clearance | 5 in |
 | Battery | 8 Ryobi 40V 12Ah packs, pending a bench test |

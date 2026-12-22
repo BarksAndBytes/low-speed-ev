@@ -14,6 +14,7 @@ import numpy as np
 import frame as F
 
 ROOT = Path(__file__).resolve().parent.parent
+PULL = 0
 WB, YW, R = F.WHEELBASE, F.TRACK / 2, F.TIRE_D / 2
 # front suspension hard points, left side
 LOW_IN, LOW_OUT = (10.7, 6.8), (16.6, 6.8)      # (y, z) lower arm inner, outer
@@ -154,26 +155,33 @@ def build():
     part("rsusp", "Axle and differential", 62, cyl((0, 0, R), (0, 1, 0), 2.4, 30.5), box((0, 1.5, R), (8.5, 4.5, 8)), box((5, 1.5, 11.2), (6, 4.2, 6.5)))
     # ---- drive
     part("motor", "36 V series motor", 60, cyl((6.4, -5.6, 11.6), (0, 1, 0), 6.7, 10.8))
-    part("motor", "Controller", 8, box((-7, 7.5, 22.6), (7, 8, 3)))
-    part("motor", "Forward/reverse contactors", 4, box((-15, 7.5, 23), (5, 6, 3)))
+    part("motor", "Controller", 8, box((40, 0, 12.4), (7, 3, 8)))
+    part("motor", "Forward/reverse contactors", 4, box((47.5, 0, 10.4), (5, 3, 6)))
+    part("motor", "Motor cables, 1/0", 3, rod(.7, (44, 1, 16), (31, 1, 9.5), (18, 1, 9.5), (11, 0, 15.5), (6.4, -1, 15.6), r=3))
     # ---- battery
+    # rear bay: steel box, open at the back under the hatch; packs slide rearward off their docks
     for lay in range(2):
         for i in range(4):
-            part("batt", f"Ryobi pack {lay * 4 + i + 1}", 6.5, box((33.9 + 7.72 * i, 0, 9.95 + 5.2 * lay), (7.6, 4.45, 3.9)), box((33.9 + 7.72 * i, 0, 12.2 + 5.2 * lay), (7, 4.2, .8)),
-                 color=(.72, .85, .10) if (i + lay) % 2 else (.60, .76, .10))
-    part("batt", "Docks, fuses, diode board", 8, box((62.8, 0, 12.5), (2.2, 5.6, 9)), color=(.25, .35, .2))
+            out = PULL if lay * 4 + i == 0 else 0
+            x, y, z = -9.6 - out, -7.5 + 5 * i, 23.05 + 5 * lay
+            part("batt", f"Pack {lay * 4 + i + 1}", 6.5, box((x, y, z), (7.6, 4.45, 3.9)), color=(.72, .85, .10) if (i + lay) % 2 else (.60, .76, .10))
+            part("batt", f"Dock {lay * 4 + i + 1}", .5, box((-9.6, y, z + 2.35), (7, 4.2, .8)), color=(.25, .35, .2))
+    wall = lambda c, s: box(c, s)
+    part("batt", "Bay box, 16 ga steel, rear hatch, lock", 22, wall((-9.75, 0, 21.0), (10.5, 23.2, .2)), wall((-9.75, 0, 31.6), (10.5, 23.2, .2)),
+         wall((-9.75, 11.6, 26.3), (10.5, .2, 10.6)), wall((-9.75, -11.6, 26.3), (10.5, .2, 10.6)), wall((-4.5, 0, 26.3), (.2, 23.2, 10.6)), color=(.40, .44, .40))
+    part("batt", "Diode board and pack fuses", 3, box((-9.75, 0, 32.2), (8, 14, .8)), color=(.25, .35, .2))
     # ---- power
     part("power", "Disconnect switch", 1.2, box((27.6, 0, 15), (1.6, 4, 4)), cyl((26.2, 0, 15), (1, 0, 0), 2, 1.4))
-    part("power", "Main fuse", .8, box((27.6, 0, 10.6), (1.4, 4, 2.2)))
-    part("power", "Main contactor", 2, box((-7, -1.5, 22.6), (3.4, 3.4, 3.4)))
-    part("power", "36 to 12 V converter", 2.5, box((-7, -9, 22.2), (6, 4.5, 2.4)))
+    part("power", "Main fuse", .8, box((-9.75, 9.6, 33.0), (2.2, 3.6, 1.4)))
+    part("power", "Main contactor", 2, box((52.5, 0, 9.6), (3.4, 3.4, 3.4)))
+    part("power", "36 to 12 V converter", 2.5, box((58, 0, 9.6), (6, 2.4, 4.5)))
     for y in (.8, -.8):
-        part("power", "Main cable", 3, rod(.6, (27.5, y, 9), (16, y, 8), (13.5, y * 3, 18.6), (-4, y * 3 - 1.5, 21.2), r=2))
+        part("power", "Main cable", 3, rod(.6, (28, y, 9.5), (18, y, 9.5), (12, y, 17.4), (2, y, 20.4), (-4.4, y, 21.5), r=2))
     # ---- 12 V
-    part("aux", "12 V battery", 13, box((-15, -4.5, 24.2), (4.5, 6.5, 6)), color=(.3, .3, .33))
+    part("aux", "12 V battery", 13, box((32.6, 0, 10.3), (6.5, 4.5, 6)), color=(.3, .3, .33))
     part("aux", "Fuse and relay box", 2, box((64.6, -15.6, 22), (2.4, 7, 5)))
     part("aux", "Horn", 1, cyl((97, 5, 14), (1, 0, 0), 3.4, 2))
-    part("aux", "Wiring harness", 12, rod(.5, (65, -14, 21), (62, -21.5, 9), (14, -21.5, 8.6), (12, -12, 17), (-15, -11, 21), r=3), rod(.35, (65, -15, 24), (68, -18, 28), (80, -20, 26), (98, -10, 15), r=2))
+    part("aux", "Wiring harness", 12, rod(.5, (65, -14, 21), (62, -21.5, 9), (14, -21.5, 8.6), (12, -12.4, 17), (-18, -12.4, 24), r=3), rod(.35, (65, -15, 24), (68, -18, 28), (80, -20, 26), (98, -10, 15), r=2))
     # ---- controls
     part("ctrl", "Brake pedal", 3, rod(.7, (65, 12, 23.5), (64.4, 12, 14), (63.5, 12, 10)), box((62.9, 12, 9.6), (.5, 2.6, 2.4)))
     part("ctrl", "Accelerator pedal", 1.5, box((63.8, 17.5, 10), (.6, 2.2, 5)))
@@ -210,7 +218,7 @@ def summary(people=2, rider=170, cargo=30):
     M = sum(a[0] for a in rows.values())
     C = sum(a[1] for a in rows.values())
     out = dict(groups={g: round(a[0], 1) for g, a in rows.items()}, empty_lb=round(M), empty_cg=[round(v, 1) for v in C / M])
-    load = [(rider, (23, s * 13, 20.5)) for s in ((1,), (1, -1))[people - 1]] + [(cargo, (0, 0, 27))]
+    load = [(rider, (23, s * 13, 20.5)) for s in ((1,), (1, -1))[people - 1]] + [(cargo, (-19, 0, 24))]
     M2 = M + sum(w for w, _ in load)
     C2 = (C + sum(w * np.array(p) for w, p in load)) / M2
     out.update(loaded_lb=round(M2), loaded_cg=[round(v, 1) for v in C2],
@@ -225,6 +233,22 @@ def stl(path, tris):
     rec = np.zeros(len(T), dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")])
     rec["n"], rec["v"] = n, T
     path.write_bytes(b"low-speed-ev, inches".ljust(80) + np.uint32(len(T)).tobytes() + rec.tobytes())
+
+
+def bay_view():
+    """Close rear view of the bay with pack 1 pulled out and the hatch frame shown."""
+    global PULL
+    PULL = 7.5
+    build()
+    keep = ("frame", "batt", "power", "rsusp", "wheel", "brake", "motor", "alert", "aux")
+    ms = [m for g, n, _, _, mm in PARTS if g in keep and not n.startswith(("Wiring", "Main cable")) for m in mm]
+    F.render(ms, (-112, -62, 60), (-8, 0, 22), "battery-bay.png", fov=30,
+             title="Rear battery bay, hatch and body removed", labels=[
+                 ("Pack slides out to the rear", (-18, -7.5, 23.5), (60, 900)), ("Docks and diode board", (-9.75, 2, 32.6), (1080, 150)),
+                 ("16 ga steel box, vented underneath", (-4.5, -9, 28), (1050, 240)), ("Main fuse", (-9.75, 9.6, 33.6), (60, 200)),
+                 ("Tail crosses carry the box", (-15, -13, 19.3), (1060, 1000)), ("Backup camera on hatch", (-24, 0, 27.6), (60, 300))])
+    PULL = 0
+    build()
 
 
 def main():
@@ -244,13 +268,14 @@ def main():
     seats = [m for g, _, _, _, ms in PARTS if g == "seat" for m in ms]
     L = [("Coilover", (80.2, 13, 15), (470, 1010)), ("Headlamp, 27 in up", (84.8, 20.3, 27), (60, 230)), ("Rack and pinion", (77.8, -6, 11), (60, 330)),
          ("Front disc brake", (WB, 18.4, 12), (760, 1040)), ("Steering wheel", (45, 13, 31), (560, 160)),
-         ("Battery tunnel: 8 packs", (48, 2.2, 17), (980, 900)), ("36 V motor", (6.4, -1, 14.5), (1240, 830)),
-         ("Rear axle", (0, 11, 10.5), (1500, 700)), ("Leaf spring", (-9, 13, 13), (1560, 620)), ("Controller", (-7, 9, 22), (1530, 330)),
+         ("Controller in tunnel", (40, 1.6, 16), (980, 900)), ("36 V motor", (6.4, -1, 14.5), (1240, 830)),
+         ("Rear axle", (0, 11, 10.5), (1500, 700)), ("Leaf spring", (-9, 13, 13), (1560, 620)), ("Rear battery bay", (-9.75, 11.6, 31), (1530, 330)),
          ("Belt anchor bar", (10.4, 12, 32.2), (1330, 150)), ("Heater", (66.5, -3, 25), (270, 160)), ("Pedestrian alert sounder", (97, -5, 14), (60, 430))]
     F.render(mech, (235, 172, 92), (41, 0, 16), "chassis.png", title="Rolling chassis with all subsystems, seats and body removed", labels=L)
     F.render(mech + seats, (-152, 185, 92), (36, 0, 17), "chassis-rear.png", title="Rolling chassis from the rear", labels=[
-        ("12 V battery", (-15.5, -4.5, 25), (160, 190)), ("36 to 12 V converter", (-7, -9, 21.6), (60, 270)), ("Tail lamps and camera", (-24, -8, 31), (60, 350)),
+        ("Battery bay, one pack pulled out", (-17.4, -7.5, 24.4), (60, 190)), ("Main fuse", (-9.75, 9.6, 33.6), (60, 270)), ("Tail lamps and camera", (-24, -8, 31), (60, 350)),
         ("Drum and parking brake", (0, 17.4, 11), (820, 1040)), ("3-point belts", (17, 12, 33), (690, 160)), ("Side bar", (40, 23.4, 15.8), (300, 960))])
+    bay_view()
 
 
 if __name__ == "__main__":

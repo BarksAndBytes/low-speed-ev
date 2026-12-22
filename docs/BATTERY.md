@@ -33,6 +33,8 @@ A 10-mile day needs an estimated 1.2-1.3 kWh, or 1.7 kWh with the heater on. Eig
 - **Cold.** Ryobi's charger manual says not to use, store or charge packs [below 50°F, or store them in vehicles](https://images.thdstatic.com/catalog/pdfImages/bd/bdf1ef24-77aa-45fb-bff8-4aeb816fe508.pdf). Carry them indoors.
 - **Shutdown.** Any pack can switch itself off without warning.
 
+![Rear battery bay](../images/battery-bay.png)
+
 ## Design rules
 
 1. Packs in **parallel only**. Never in series: when one pack's protection opens, it can see the whole string's voltage.
@@ -41,21 +43,32 @@ A 10-mile day needs an estimated 1.2-1.3 kWh, or 1.7 kWh with the heater on. Eig
 4. Limit the controller to 140 A, so seven packs can carry the load if one drops out.
 5. Run lights, brake lights, horn, wiper and alert sounder from a **separate 12 V battery**, so they survive a drive-battery shutdown.
 6. Main fuse, contactor and a disconnect the driver can reach.
-7. Put packs in a closed, latched box in the center tunnel. It runs between the occupants, so it must be a rigid, fire-resistant metal enclosure, sealed from the cabin and vented to the outside under the car.
-8. Charge only on Ryobi chargers. Do not open or modify packs.
+7. Put packs in the **rear bay**: a closed 16 ga steel box behind the seats, reached through a lockable hatch in the tail. Seal it from the cabin, vent it to the outside under the car, and keep the main fuse inside it. Packs must lock onto their docks, so they cannot slide out under hard braking or a bump. A rear impact reaches the bay first, so keep the 9 in of tail structure behind it and do not carry hard cargo in the tail.
+8. Charge only on the charger made for the packs, with the packs out of the car. Do not open or modify packs.
 
 Common hobby adapters use [14 AWG wire and a 30 A fuse](https://www.amazon.com/TPDL-Adapter-Lithium-ion-Connector-Robotics/dp/B0CDGN64HG). Use heavier wire and check terminal temperature.
 
-## Bench test before buying eight
+## Knock-off packs
+
+You plan to use Ryobi-compatible packs from other makers. They fit the same docks, but:
+
+- Cell brand, protection board and real capacity are unknown. Labeled capacity is often higher than what the pack delivers.
+- Their current cutoff may be lower than a genuine pack's. The design needs about 17.5 A per pack with eight packs, and 20 A with one out.
+- All packs in the car should be the same brand, model and age. Mixed packs share current unevenly even with the diodes.
+- Charge them out of the car, on a nonflammable surface, with a smoke alarm nearby, and not unattended or overnight. Do not charge below 50°F.
+- Retire any pack that swells, gets hot at rest, or loses more than 20% of its tested capacity.
+- The bay holds at most eight. With fewer packs or lower real capacity, lower the controller's battery-current limit to about 17.5 A x packs, and expect less range and slower hill speeds.
+
+## Bench test before filling the bay
 
 Outdoors, on a nonflammable surface, attended, with an electronic load or resistor bank:
 
-1. Run one 12Ah pack at 10, 15, 20 and 25 A. Log voltage, pack temperature and terminal temperature.
+1. Run one pack at 10, 15, 20 and 25 A. Log voltage, pack temperature and terminal temperature.
 2. Record the current and time at which it shuts off, and how it resets.
 3. Run 20 A to cutoff and record the energy delivered.
 4. Repeat with two packs through diodes and confirm they share current.
 
-**Pass:** 20 A continuous with no shutdown, terminals under 140°F, at least 350 Wh delivered.
+**Pass:** 20 A continuous with no shutdown, terminals under 140°F, and at least 80% of the labeled energy (volts x Ah) delivered. Test every pack you plan to use, not just one, and record each result in this file.
 
 ## Fallback
 
